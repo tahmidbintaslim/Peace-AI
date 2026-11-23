@@ -34,8 +34,8 @@ We welcome enhancement suggestions! Please open an issue with:
 
 ### Prerequisites
 
-- Flutter SDK (>=3.0.0)
-- Dart SDK (>=3.0.0)
+- Flutter 3.24.5 (as pinned in CI)
+- Node 18+ (for `node test/api_check.mjs`)
 - Git
 - Code editor (VS Code, Android Studio, or IntelliJ IDEA recommended)
 
@@ -77,6 +77,7 @@ flutter run
 
 ```bash
 flutter test
+node test/api_check.mjs
 ```
 
 ### Writing Tests
@@ -89,10 +90,14 @@ flutter test
 
 When adding or modifying Islamic content:
 
-1. **Authenticity**: Only use authentic sources (Quran and authentic Hadith)
-2. **References**: Always include proper references (Surah:Verse or Collection:Book:Number)
-3. **Accuracy**: Double-check translations and Arabic text
-4. **Respect**: Maintain respectful language and proper Islamic terminology
+1. **References**: Every text needs its reference (Surah:Verse or Collection, book and number).
+2. **Grades**: Give a hadith grade only when the source states one; never add your own.
+3. **No rulings**: Do not add text that interprets or rules; point to a scholar instead.
+4. **Accuracy**: Double-check Arabic text and translations against the source.
+
+The full Quran and hadith corpus lives in peace-api (Shikhbo-AI repository);
+this repository only holds the small offline set in
+`lib/services/islamic_knowledge_service.dart`.
 
 ## Commit Message Guidelines
 
