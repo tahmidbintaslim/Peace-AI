@@ -16,24 +16,21 @@ class IslamicKnowledgeService {
       surah: 1,
       verse: 2,
       arabicText: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
-      translation:
-          '[All] praise is [due] to Allah, Lord of the worlds -',
+      translation: '[All] praise is [due] to Allah, Lord of the worlds -',
       surahName: 'Al-Fatihah',
     ),
     QuranVerse(
       surah: 1,
       verse: 5,
       arabicText: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
-      translation:
-          'It is You we worship and You we ask for help.',
+      translation: 'It is You we worship and You we ask for help.',
       surahName: 'Al-Fatihah',
     ),
     QuranVerse(
       surah: 1,
       verse: 6,
       arabicText: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
-      translation:
-          'Guide us to the straight path -',
+      translation: 'Guide us to the straight path -',
       surahName: 'Al-Fatihah',
     ),
 
@@ -319,8 +316,7 @@ class IslamicKnowledgeService {
       surah: 55,
       verse: 13,
       arabicText: 'فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ',
-      translation:
-          'So which of the favors of your Lord would you deny?',
+      translation: 'So which of the favors of your Lord would you deny?',
       surahName: 'Ar-Rahman',
     ),
 
@@ -351,8 +347,7 @@ class IslamicKnowledgeService {
       surah: 87,
       verse: 14,
       arabicText: 'قَدْ أَفْلَحَ مَن تَزَكَّىٰ',
-      translation:
-          'He has certainly succeeded who purifies himself',
+      translation: 'He has certainly succeeded who purifies himself',
       surahName: 'Al-A\'la',
     ),
 
@@ -372,16 +367,14 @@ class IslamicKnowledgeService {
       surah: 94,
       verse: 5,
       arabicText: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا',
-      translation:
-          'For indeed, with hardship [will be] ease.',
+      translation: 'For indeed, with hardship [will be] ease.',
       surahName: 'Ash-Sharh',
     ),
     QuranVerse(
       surah: 94,
       verse: 6,
       arabicText: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
-      translation:
-          'Indeed, with hardship [will be] ease.',
+      translation: 'Indeed, with hardship [will be] ease.',
       surahName: 'Ash-Sharh',
     ),
 
@@ -390,8 +383,7 @@ class IslamicKnowledgeService {
       surah: 103,
       verse: 1,
       arabicText: 'وَالْعَصْرِ',
-      translation:
-          'By time,',
+      translation: 'By time,',
       surahName: 'Al-Asr',
     ),
     QuranVerse(
@@ -409,16 +401,14 @@ class IslamicKnowledgeService {
       surah: 112,
       verse: 1,
       arabicText: 'قُلْ هُوَ اللَّهُ أَحَدٌ',
-      translation:
-          'Say, "He is Allah, [who is] One,',
+      translation: 'Say, "He is Allah, [who is] One,',
       surahName: 'Al-Ikhlas',
     ),
     QuranVerse(
       surah: 112,
       verse: 2,
       arabicText: 'اللَّهُ الصَّمَدُ',
-      translation:
-          'Allah, the Eternal Refuge.',
+      translation: 'Allah, the Eternal Refuge.',
       surahName: 'Al-Ikhlas',
     ),
 
@@ -427,8 +417,7 @@ class IslamicKnowledgeService {
       surah: 113,
       verse: 1,
       arabicText: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ',
-      translation:
-          'Say, "I seek refuge in the Lord of daybreak',
+      translation: 'Say, "I seek refuge in the Lord of daybreak',
       surahName: 'Al-Falaq',
     ),
 
@@ -437,8 +426,7 @@ class IslamicKnowledgeService {
       surah: 114,
       verse: 1,
       arabicText: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ',
-      translation:
-          'Say, "I seek refuge in the Lord of mankind,',
+      translation: 'Say, "I seek refuge in the Lord of mankind,',
       surahName: 'An-Nas',
     ),
   ];
