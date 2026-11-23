@@ -62,12 +62,17 @@ offline set of 46 verses and 19 hadith (`lib/services/islamic_knowledge_service.
 
 ## Data and its limits
 
-- **Quran:** all 6,236 ayat, Arabic with Bangla and English translations.
+- **Quran:** all 6,236 ayat in Arabic, with the English translation by
+  Saheeh International and the Bengali by Muhiuddin Khan, both from
+  [Tanzil](https://tanzil.net/trans/) (free for non-commercial use with
+  credit; every API response names them in `sources`).
 - **Hadith:** 3,723 hadith with English text (some also have Bangla) from
   Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami' at-Tirmidhi,
   Sunan an-Nasa'i, Sunan Ibn Majah, Muwatta Malik, and the forty-hadith
   collections of an-Nawawi, Qudsi and Dehlawi.
-- Both come from [Ramadan Planner](https://ramadanplanner.tahmid.space/)'s
+  The hadith texts come from Fawaz Ahmed's
+  [hadith-api](https://github.com/fawazahmed0/hadith-api) (public domain).
+- Both are stored in [Ramadan Planner](https://ramadanplanner.tahmid.space/)'s
   database.
 
 Limits you should know:
@@ -77,8 +82,9 @@ Limits you should know:
 - Hadith numbering is per book as stored and may not match sunnah.com or
   print editions.
 - Some texts lack one translation; the missing language is not shown.
-- There is no score cut-off, so an unrelated question still gets the
-  closest texts.
+- Meaning search drops weak matches (score under 0.45), so an unrelated
+  question usually gets nothing. The word-only fallback, used when the free
+  embedding quota runs out, has no such cut-off.
 - The corpus has not been reviewed by a scholar.
 
 ## Public API

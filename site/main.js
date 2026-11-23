@@ -103,6 +103,7 @@
     footLicense: 'MIT licence',
     footSibling: 'By the same maker',
     footRamadan: 'Ramadan Planner',
+    footTexts: 'Quran translations: Saheeh International (English) and Muhiuddin Khan (Bengali), from Tanzil. Hadith: hadith-api, public domain.',
     footFonts: 'Fonts: Anek Bangla and Amiri (SIL Open Font License).',
     footPromise: 'Free · No ads · No tracking · © 2026 Peace AI'
   };

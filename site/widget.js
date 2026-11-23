@@ -83,7 +83,10 @@
       .then(function (body) {
         status.textContent = body.matches.length ? '' : t.none;
         body.matches.forEach(function (m) { list.appendChild(render(m)); });
-        notice.textContent = body.notice || '';
+        var src = body.sources || {};
+        // The API names its texts' translators and sources; show them with the notice.
+        notice.textContent = [body.notice, src.quran ? 'Quran: ' + src.quran.english + ' (English), ' + src.quran.bengali + ' (Bengali), from Tanzil.' : '',
+          src.hadith ? 'Hadith: hadith-api, public domain.' : ''].filter(Boolean).join(' ');
       })
       .catch(function (err) {
         status.textContent = err && (err.message === t.limited) ? t.limited : t.fail;
