@@ -26,6 +26,9 @@ void showAboutPeaceAI(BuildContext context) {
       content: SingleChildScrollView(
         child: Text(
           '${sourceNotice(IslamicKnowledgeService())}\n\n'
+          'Quran translations: Saheeh International (English) and '
+          'Muhiuddin Khan (Bengali), from Tanzil (tanzil.net). Hadith: '
+          'hadith-api by Fawaz Ahmed, public domain.\n\n'
           'Free and open source (MIT licence). No ads and no tracking. A '
           'question you type is sent to the search, and not stored by the '
           'app.',

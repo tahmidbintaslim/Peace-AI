@@ -1,369 +1,59 @@
-# Peace AI - Setup Guide
+# Setup
 
-This guide will help you set up and run Peace AI on your local machine.
+## Requirements
 
-## Table of Contents
+- Flutter 3.24.5 (CI pins it; Dart 3). `pubspec.lock` is committed, so
+  `flutter pub get` resolves the same versions as CI.
+- Node 18 or newer, only for `node test/api_check.mjs`.
+- Android: Java 17 (the Gradle 7.5 / AGP 7.3 build does not run on Java
+  21) and an Android SDK with platform 34. The Gradle wrapper is not
+  committed; Flutter generates it on the first Android build.
+- iOS: macOS with Xcode 16 and CocoaPods.
 
-1. [Prerequisites](#prerequisites)
-2. [Installation](#installation)
-3. [Running the Application](#running-the-application)
-4. [Platform-Specific Setup](#platform-specific-setup)
-5. [Troubleshooting](#troubleshooting)
+The `android/`, `ios/` and `web/` folders are complete, so no
+`flutter create` step is needed. There are no desktop builds, and `web/` has
+no icons.
 
-## Prerequisites
-
-Before you begin, ensure you have the following installed:
-
-### Required
-
-- **Flutter SDK**: Version 3.0.0 or higher
-  - Download from: https://flutter.dev/docs/get-started/install
-  - Verify installation: `flutter --version`
-
-- **Dart SDK**: Version 3.0.0 or higher (comes with Flutter)
-  - Verify installation: `dart --version`
-
-- **Git**: For cloning the repository
-  - Download from: https://git-scm.com/downloads
-
-### Platform-Specific Requirements
-
-#### For Android Development
-
-- Android Studio or Android SDK Command-line Tools
-- Android SDK Platform 21 or higher
-- Android Virtual Device (AVD) or physical Android device
-
-#### For iOS Development (macOS only)
-
-- Xcode 13 or higher
-- CocoaPods
-- iOS Simulator or physical iOS device
-
-#### For Web Development
-
-- Chrome browser (for debugging)
-
-#### For Desktop Development
-
-- **Windows**: Visual Studio 2022 or Visual Studio Build Tools
-- **macOS**: Xcode
-- **Linux**: Additional dependencies as per Flutter documentation
-
-## Installation
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/tahmidbintaslim/Peace-AI.git
-cd Peace-AI
-```
-
-### Step 2: Install Dependencies
+## Develop
 
 ```bash
 flutter pub get
+flutter run -d chrome        # or a device from `flutter devices`
+dart format --output=none --set-exit-if-changed .
+flutter analyze
+flutter test
+node test/api_check.mjs
 ```
 
-This will download all required packages listed in `pubspec.yaml`.
+These are the checks CI runs (`.github/workflows/flutter-ci.yml`), plus the
+API self-check.
 
-### Step 3: Verify Setup
+Run locally, the web build has no `/api/search` beside it and falls back to
+the offline set; Android and iOS builds call the live API.
 
-```bash
-flutter doctor
-```
+Landing page: `python3 -m http.server --directory site 8080`. Its "Open the
+app" link (`/app/`) only works on a deployment.
 
-This command checks your environment and displays a report of the status of your Flutter installation. Address any issues shown.
-
-## Running the Application
-
-### On Mobile (Android/iOS)
-
-1. Connect your device or start an emulator/simulator
-
-2. List available devices:
-```bash
-flutter devices
-```
-
-3. Run the app:
-```bash
-flutter run
-```
-
-Or specify a device:
-```bash
-flutter run -d <device-id>
-```
-
-### On Web
-
-```bash
-flutter run -d chrome
-```
-
-Or build for production:
-```bash
-flutter build web --release
-```
-
-The built files will be in the `build/web` directory.
-
-### On Desktop
-
-#### Windows
-```bash
-flutter run -d windows
-```
-
-#### macOS
-```bash
-flutter run -d macos
-```
-
-#### Linux
-```bash
-flutter run -d linux
-```
-
-## Platform-Specific Setup
-
-### Android Setup
-
-1. **Enable Developer Options** on your Android device:
-   - Go to Settings > About Phone
-   - Tap "Build Number" 7 times
-   - Go back to Settings > Developer Options
-   - Enable "USB Debugging"
-
-2. **Connect your device** via USB
-
-3. **Accept USB debugging** prompt on your device
-
-4. **Run the app**:
-```bash
-flutter run
-```
-
-### iOS Setup (macOS only)
-
-1. **Open iOS Simulator**:
-```bash
-open -a Simulator
-```
-
-2. **Install CocoaPods dependencies**:
-```bash
-cd ios
-pod install
-cd ..
-```
-
-3. **Run the app**:
-```bash
-flutter run
-```
-
-For physical iOS devices, you'll need:
-- Apple Developer account
-- Xcode signing configuration
-
-### Web Setup
-
-No additional setup required beyond Flutter installation.
-
-To run on a specific port:
-```bash
-flutter run -d chrome --web-port=8080
-```
-
-### Desktop Setup
-
-#### Windows
-
-1. Enable desktop support:
-```bash
-flutter config --enable-windows-desktop
-```
-
-2. Build and run:
-```bash
-flutter run -d windows
-```
-
-#### macOS
-
-1. Enable desktop support:
-```bash
-flutter config --enable-macos-desktop
-```
-
-2. Build and run:
-```bash
-flutter run -d macos
-```
-
-#### Linux
-
-1. Install dependencies:
-```bash
-sudo apt-get install clang cmake ninja-build pkg-config libgtk-3-dev
-```
-
-2. Enable desktop support:
-```bash
-flutter config --enable-linux-desktop
-```
-
-3. Build and run:
-```bash
-flutter run -d linux
-```
-
-## Building for Production
-
-### Android APK
+## Release builds
 
 ```bash
 flutter build apk --release
-```
-
-The APK will be at: `build/app/outputs/flutter-apk/app-release.apk`
-
-### Android App Bundle
-
-```bash
-flutter build appbundle --release
-```
-
-### iOS
-
-```bash
-flutter build ios --release
-```
-
-Then open in Xcode to archive and submit.
-
-### Web
-
-```bash
+flutter build ios --release --no-codesign   # macOS only
 flutter build web --release
 ```
 
-Deploy the `build/web` directory to your web server.
+Release APKs are signed with the debug key (`android/app/build.gradle`). Set
+up your own signing before publishing to a store.
 
-### Desktop
+## Deploy (Vercel)
 
-```bash
-# Windows
-flutter build windows --release
+The live site is https://peace-ai-omega.vercel.app. `vercel.json`:
 
-# macOS
-flutter build macos --release
-
-# Linux
-flutter build linux --release
-```
-
-## Development Tips
-
-### Hot Reload
-
-While the app is running, press:
-- `r` - Hot reload
-- `R` - Hot restart
-- `p` - Show performance overlay
-- `q` - Quit
-
-### Debugging
-
-1. **Enable verbose logging**:
-```bash
-flutter run -v
-```
-
-2. **Check for issues**:
-```bash
-flutter analyze
-```
-
-3. **Format code**:
-```bash
-dart format .
-```
-
-4. **Run tests**:
-```bash
-flutter test
-```
-
-## Troubleshooting
-
-### Common Issues
-
-#### "Flutter command not found"
-
-**Solution**: Ensure Flutter is in your PATH:
-```bash
-# Add to your shell profile (.bashrc, .zshrc, etc.)
-export PATH="$PATH:/path/to/flutter/bin"
-```
-
-#### "Android licenses not accepted"
-
-**Solution**:
-```bash
-flutter doctor --android-licenses
-```
-
-#### "CocoaPods not installed" (iOS/macOS)
-
-**Solution**:
-```bash
-sudo gem install cocoapods
-```
-
-#### Build fails with "Gradle error"
-
-**Solution**:
-1. Clean the project:
-```bash
-flutter clean
-flutter pub get
-```
-
-2. Rebuild:
-```bash
-flutter run
-```
-
-#### "No devices found"
-
-**Solution**:
-- For mobile: Ensure USB debugging is enabled and device is connected
-- For emulator: Start your emulator first
-- For web: Install Chrome browser
-
-### Getting Help
-
-If you encounter issues:
-
-1. Check the [Flutter documentation](https://flutter.dev/docs)
-2. Search [Flutter issues on GitHub](https://github.com/flutter/flutter/issues)
-3. Open an issue in this repository with:
-   - Error message
-   - Output of `flutter doctor -v`
-   - Steps to reproduce
-
-## Next Steps
-
-Once you have the app running:
-
-1. Explore the codebase
-2. Try asking the AI questions
-3. Read the [README.md](README.md) for more information
-4. Check [CONTRIBUTING.md](CONTRIBUTING.md) to contribute
-
----
-
-**Need help?** Open an issue on GitHub!
+- install: shallow-clones Flutter 3.24.5 into `.flutter/` and runs
+  `flutter pub get`;
+- build: `flutter build web --release --base-href /app/ --no-web-resources-cdn`,
+  then assembles `public/` with `site/` at the root and the web build in
+  `app/`. `--no-web-resources-cdn` bundles CanvasKit so the app loads
+  nothing from third-party hosts;
+- `api/search.mjs` and `api/mcp.mjs` are deployed as functions. They need no
+  environment variables.

@@ -25,7 +25,7 @@ const TOOLS = [
   {
     name: "search_hadith",
     description:
-      "Search about 3700 hadith from ten collections by meaning (Bangla or English questions). Returns the stored Arabic, Bangla and English text, the reference, and the grade only when the source gives one. Search results, not rulings.",
+      "Search 3,723 hadith from ten collections by meaning (Bangla or English questions). Returns the stored Arabic, Bangla and English text, the reference, and the grade only when the source gives one. Search results, not rulings.",
     inputSchema,
   },
 ];
@@ -58,7 +58,10 @@ async function callTool(name, args = {}) {
     const body = await res.json().catch(() => ({}));
     if (!res.ok) return fail(`Search failed (${res.status}${body.error ? `: ${body.error}` : ""}). Try again later.`);
     const parts = body.matches.length ? body.matches.map(formatMatch) : ["No matching texts found."];
-    return { content: [{ type: "text", text: [...parts, body.notice].join("\n\n") }] };
+    const src = body.sources?.quran
+      ? `Sources: Quran translations by ${body.sources.quran.english} (English) and ${body.sources.quran.bengali} (Bengali), from Tanzil; hadith from hadith-api (public domain).`
+      : "";
+    return { content: [{ type: "text", text: [...parts, body.notice, src].filter(Boolean).join("\n\n") }] };
   } catch (err) {
     return fail(`Search unavailable: ${err instanceof Error ? err.message : err}`);
   }

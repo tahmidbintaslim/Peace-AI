@@ -1,361 +1,84 @@
-# Peace AI Architecture
+# Architecture
 
-This document describes the architecture and design decisions of the Peace AI application.
-
-## Overview
-
-Peace AI is built using Flutter, following clean architecture principles with clear separation of concerns. The application is designed to be scalable, maintainable, and testable.
-
-## Architecture Diagram
+Peace AI has three front ends and one search backend. None of the code in
+this repository searches the full corpus itself; that happens in peace-api.
 
 ```
-┌─────────────────────────────────────────┐
-│           Presentation Layer            │
-│  (Screens & Widgets)                    │
-│  - SplashScreen                         │
-│  - ChatScreen                           │
-│  - MessageBubble                        │
-│  - ChatInput                            │
-└─────────────────┬───────────────────────┘
-                  │
-┌─────────────────▼───────────────────────┐
-│           Business Logic Layer          │
-│  (Services)                             │
-│  - AIResponseService                    │
-│  - IslamicKnowledgeService              │
-└─────────────────┬───────────────────────┘
-                  │
-┌─────────────────▼───────────────────────┐
-│              Data Layer                 │
-│  (Models)                               │
-│  - Message                              │
-│  - QuranVerse                           │
-│  - Hadith                               │
-└─────────────────────────────────────────┘
+Flutter app ──► /api/search (api/search.mjs) ──┐
+MCP client  ──► /api/mcp    (api/mcp.mjs)    ──┼──► peace-api (Supabase Edge Function)
+widget.js / Ramadan Planner ───────────────────┘        │
+                                                        ├─ bge-m3 embeddings (Cloudflare Workers AI)
+                                                        └─ Postgres: 6,236 ayat, 3,723 hadith
 ```
 
-## Layers
+## peace-api
 
-### 1. Presentation Layer
+Lives in the Shikhbo-AI repository at `supabase/functions/peace-api`.
+Public URL: `https://nbsbfhtsnitkchclxlwx.supabase.co/functions/v1/peace-api`.
 
-Handles UI and user interactions.
+- `POST {query, kinds?: ["quran","hadith"], limit?: 1-10}` returns
+  `{matches: [{id, kind, score, reference, referenceBengali?, url, arabic, english, bengali, grade, collection?}], notice}`.
+- Hybrid search: meaning (bge-m3 vectors) plus words. When the free
+  embedding quota is used up it falls back to word search, and Bangla
+  questions search the Bangla translations.
+- Rate limits: 20 requests a minute per address and 5,000 a day site-wide
+  (`429` with `rate_limited` or `daily_limit`).
 
-#### Screens
-- **SplashScreen**: Welcome screen with app branding
-- **ChatScreen**: Main interface for user-AI interaction
+## Vercel functions (`api/`)
 
-#### Widgets
-- **MessageBubble**: Displays individual chat messages
-- **ChatInput**: Text input field for user queries
+Both are plain ES modules with no dependencies, exporting `POST`/`OPTIONS`
+(and `GET` for MCP) web handlers.
 
-**Responsibilities**:
-- Render UI components
-- Handle user input
-- Display data from services
-- Navigate between screens
+- `api/search.mjs` validates the body (query 1-500 characters, kinds,
+  limit 1-10), forwards it to peace-api and passes the status and body
+  through. CORS is open.
+- `api/mcp.mjs` is a stateless MCP server (Streamable HTTP, JSON responses,
+  protocol `2025-06-18`). It answers `initialize`, `ping`, `tools/list` and
+  `tools/call` for `search_quran` and `search_hadith`, and formats each
+  match as plain text. Batches and server-to-client streams are not
+  supported.
 
-### 2. Business Logic Layer
+`test/api_check.mjs` exercises both with a mocked `fetch`.
 
-Contains application logic and data processing.
+## Widget (`site/widget.js`)
 
-#### Services
+A self-contained script that renders a form inside a shadow root, calls
+peace-api directly with `limit: 5`, and writes results with `textContent`
+only, so API text is never parsed as HTML.
 
-**IslamicKnowledgeService**
-- Manages Quran verses and Hadith collections
-- Provides search functionality
-- Returns random verses/hadiths
-- Data source for Islamic content
-
-**AIResponseService**
-- Processes user queries
-- Generates intelligent responses
-- Integrates with IslamicKnowledgeService
-- Performs keyword matching and context analysis
-
-**Responsibilities**:
-- Business rules implementation
-- Data transformation
-- Query processing
-- Response generation
-
-### 3. Data Layer
-
-Defines data structures and models.
-
-#### Models
-
-**Message**
-- Represents chat messages
-- Supports serialization/deserialization
-- Includes user/AI identification
-- Tracks timestamps and references
-
-**QuranVerse**
-- Stores Quranic verse data
-- Arabic text and translation
-- Surah and verse numbers
-- Reference formatting
-
-**Hadith**
-- Stores Hadith data
-- Collection information
-- Narrator details
-- Reference formatting
-
-**Responsibilities**:
-- Data structure definition
-- Serialization logic
-- Type safety
-
-## Design Patterns
-
-### 1. Service Pattern
-Services encapsulate business logic and data access, making the code more maintainable and testable.
-
-### 2. Model Pattern
-Models represent data structures and provide methods for data manipulation.
-
-### 3. Widget Composition
-UI is built using composable widgets following Flutter best practices.
-
-## Data Flow
-
-### User Query Flow
+## Flutter app (`lib/`)
 
 ```
-User Input
-    ↓
-ChatInput Widget
-    ↓
-ChatScreen (State Management)
-    ↓
-AIResponseService.generateResponse()
-    ↓
-IslamicKnowledgeService.searchQuran/searchHadith()
-    ↓
-Response Generation
-    ↓
-ChatScreen (Update State)
-    ↓
-MessageBubble (Display)
-    ↓
-User Sees Response
+main.dart                 Routes: / (splash), /chat (tab shell)
+theme.dart                Colours, type scale, component themes
+models/                   Message, QuranVerse, Hadith, SearchMatch
+screens/                  Splash, tab shell (Ask, Saved, Settings), chat,
+                          bookmarks, settings and content statistics
+services/
+  ai_response_service.dart        Picks the reply for a question
+  meaning_search.dart             Client for /api/search
+  islamic_knowledge_service.dart  Offline set: 46 verses, 19 hadith
+  bookmark_service.dart           Bookmarks in shared_preferences
+  theme_service.dart              Chosen theme in shared_preferences
+  share_service.dart              Copy a reply to the clipboard
+widgets/                  Message bubble, chat input, shared pieces
 ```
 
-## State Management
+`AIResponseService` checks, in order: a greeting; a fixed topic word
+(prayer, mercy, patience, ...) with its built-in verse or hadith; "help";
+otherwise the meaning search (up to three matches). If the search fails, is
+rate limited or returns nothing, it ranks the offline set by matching whole
+words. Words match whole words only, and a trailing "s" is ignored.
 
-Currently uses **StatefulWidget** with local state management:
+Screens keep their own state; the theme is a `ValueNotifier` in
+`ThemeService`. Bookmarks and the theme choice persist in
+`shared_preferences`. The web build calls
+`/api/search` on its own host; Android and iOS call
+`https://peace-ai-omega.vercel.app/api/search`.
 
-- Simple and suitable for current app complexity
-- State is contained within individual screens
-- No external state management library needed yet
+## Landing site and deployment
 
-**Future Considerations**:
-- Provider or Riverpod for global state
-- BLoC for complex state management
-- GetX for reactive programming
-
-## Key Features
-
-### 1. Cross-Platform Support
-
-Built with Flutter to support:
-- **Mobile**: iOS and Android
-- **Web**: Progressive Web App (PWA)
-- **Desktop**: Windows, macOS, and Linux
-
-### 2. Responsive Design
-
-- Adapts to different screen sizes
-- Material Design 3 theming
-- Light and dark mode support
-
-### 3. Islamic Content Management
-
-- Structured storage of Quranic verses
-- Organized Hadith collections
-- Proper reference formatting
-- Arabic text with translations
-
-### 4. Intelligent Response System
-
-Current implementation:
-- Keyword-based matching
-- Context-aware responses
-- Multi-source integration (Quran + Hadith)
-
-Future enhancements:
-- Natural Language Processing (NLP)
-- Machine Learning models
-- Vector embeddings for semantic search
-- Integration with comprehensive Islamic databases
-
-## File Structure
-
-```
-lib/
-├── main.dart                     # Application entry point
-├── models/                       # Data models
-│   ├── message.dart             # Chat message model
-│   └── islamic_content.dart     # Quran & Hadith models
-├── screens/                      # Screen widgets
-│   ├── splash_screen.dart       # Splash screen
-│   └── chat_screen.dart         # Chat interface
-├── services/                     # Business logic
-│   ├── islamic_knowledge_service.dart  # Data service
-│   └── ai_response_service.dart        # AI logic
-└── widgets/                      # Reusable widgets
-    ├── message_bubble.dart      # Message display
-    └── chat_input.dart          # Input field
-
-test/
-└── widget_test.dart             # Unit tests
-
-android/                          # Android config
-ios/                             # iOS config
-web/                             # Web config
-```
-
-## Testing Strategy
-
-### Unit Tests
-- Test data models (serialization/deserialization)
-- Test service logic (search, response generation)
-- Test business rules
-
-### Widget Tests
-- Test UI components render correctly
-- Test user interactions
-- Test state changes
-
-### Integration Tests
-- Test complete user flows
-- Test platform-specific features
-
-## Performance Considerations
-
-### Current Implementation
-
-1. **Memory Efficiency**
-   - In-memory data structures
-   - Efficient widget rebuilding
-   - Proper disposal of resources
-
-2. **UI Performance**
-   - Minimal widget rebuilds
-   - Efficient list rendering with ListView.builder
-   - Smooth animations
-
-### Future Optimizations
-
-1. **Data Management**
-   - Local database (SQLite/Hive)
-   - Lazy loading for large datasets
-   - Caching strategies
-
-2. **Response Time**
-   - Asynchronous processing
-   - Background computation
-   - Progressive loading
-
-## Security Considerations
-
-1. **Data Privacy**
-   - No user data collection currently
-   - Local storage only
-   - No external API calls
-
-2. **Content Integrity**
-   - Authentic Islamic sources
-   - Proper verification needed for production
-   - Scholar review recommended
-
-## Scalability
-
-### Current Limitations
-
-- Limited Quran/Hadith database
-- Simple keyword matching
-- In-memory storage only
-
-### Scalability Path
-
-1. **Database Integration**
-   - Full Quran database
-   - Comprehensive Hadith collections
-   - Efficient indexing and search
-
-2. **API Integration**
-   - External Islamic knowledge APIs
-   - Cloud-based AI services
-   - Real-time updates
-
-3. **Advanced Features**
-   - User accounts and profiles
-   - Bookmarks and favorites
-   - Sharing capabilities
-   - Multilingual support
-   - Voice input/output
-
-## Dependencies
-
-### Core Dependencies
-- `flutter`: UI framework
-- `cupertino_icons`: iOS-style icons
-
-### Utility Dependencies
-- `http`: HTTP client for API calls (future use)
-- `shared_preferences`: Local key-value storage (future use)
-
-### Development Dependencies
-- `flutter_test`: Testing framework
-- `flutter_lints`: Code quality
-
-## Deployment
-
-### Mobile (Android/iOS)
-- Standard Flutter build process
-- Platform-specific configurations in android/ and ios/
-
-### Web
-- Static hosting (Firebase Hosting, Netlify, Vercel)
-- PWA capabilities for offline support
-
-### Desktop
-- Platform-specific installers
-- Auto-update mechanisms (future)
-
-## Future Enhancements
-
-1. **AI/ML Integration**
-   - Train custom models on Islamic texts
-   - Implement vector embeddings
-   - Semantic search capabilities
-
-2. **Content Expansion**
-   - Complete Quran (114 surahs)
-   - Major Hadith collections (Bukhari, Muslim, etc.)
-   - Tafsir (commentary) integration
-
-3. **User Features**
-   - Authentication and profiles
-   - Learning progress tracking
-   - Daily reminders
-   - Social features
-
-4. **Technical Improvements**
-   - Offline-first architecture
-   - Advanced caching
-   - Performance monitoring
-   - Analytics integration
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on contributing to the architecture and codebase.
-
-## References
-
-- [Flutter Documentation](https://flutter.dev/docs)
-- [Dart Language Guide](https://dart.dev/guides)
-- [Material Design 3](https://m3.material.io/)
-- [Clean Architecture Principles](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+`site/` is static HTML, CSS and a little JS in Bangla with an English
+switch. `vercel.json` builds the Flutter web app into `/app/` and copies
+`site/` to the root; Vercel serves `api/*.mjs` as functions. See
+[SETUP.md](SETUP.md).
