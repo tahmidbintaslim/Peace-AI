@@ -6,9 +6,13 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 5
     groups:
+      # These releases can raise the minimum Dart version before the CI SDK is upgraded.
+      flutter-sdk-coupled:
+        patterns: ["cupertino_icons", "shared_preferences*"]
       pub-dependencies:
         patterns:
           - "*"
+        exclude-patterns: ["cupertino_icons", "shared_preferences*"]
     ignore:
       # Lift when CI moves past Flutter 3.24 (Dart 3.5): flutter_lints 6 needs Dart 3.8.
       - dependency-name: "flutter_lints"
