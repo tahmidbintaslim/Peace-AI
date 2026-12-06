@@ -69,6 +69,17 @@ r = await rpc({ jsonrpc: "2.0", id: 7, method: "tools/call", params: { name: "se
 assert.equal(r.json.result.isError, true);
 r = await rpc({ jsonrpc: "2.0", id: 8, method: "tools/call", params: { name: "nope", arguments: {} } });
 assert.equal(r.json.error.code, -32602);
+// Invalid tool arguments and unlisted names never reach the upstream search.
+sent = undefined;
+for (const args of [null, [], "mercy"]) {
+  r = await rpc({ jsonrpc: "2.0", id: 10, method: "tools/call", params: { name: "search_quran", arguments: args } });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.result.isError, true);
+  assert.equal(r.json.result.content[0].text, "arguments must be an object");
+}
+r = await rpc({ jsonrpc: "2.0", id: 11, method: "tools/call", params: { name: "toString", arguments: { query: "mercy" } } });
+assert.equal(r.json.error.code, -32602);
+assert.equal(sent, undefined);
 assert.equal((await rpc({ jsonrpc: "2.0", id: 9, method: "resources/list" })).json.error.code, -32601);
 assert.equal((await post(mcp, "{")).status, 400);
 assert.equal(mcp.GET().status, 405);
