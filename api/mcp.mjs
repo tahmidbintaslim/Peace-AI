@@ -43,10 +43,11 @@ export function formatMatch(m) {
 }
 
 async function callTool(name, args = {}) {
+  if (typeof name !== "string" || !Object.hasOwn(KIND, name)) return null;
   const kind = KIND[name];
-  if (!kind) return null;
-  const { query, limit } = args;
   const fail = (text) => ({ content: [{ type: "text", text }], isError: true });
+  if (args === null || typeof args !== "object" || Array.isArray(args)) return fail("arguments must be an object");
+  const { query, limit } = args;
   if (typeof query !== "string" || !query.trim() || query.length > 500) return fail("query must be 1-500 characters");
   if (limit !== undefined && !(Number.isInteger(limit) && limit >= 1 && limit <= 10)) return fail("limit must be an integer 1-10");
   try {
