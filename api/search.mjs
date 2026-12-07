@@ -1,5 +1,5 @@
 // POST /api/search { "query": string, "kinds"?: ["quran"|"hadith"], "limit"?: 1-10 }
-//   -> { "matches": Match[], "notice": string }
+//   -> { "matches": Match[], "notice": string, "sources": {...} }
 //
 // A thin proxy to peace-api, which searches all of the Quran and the stored
 // hadith collections by meaning. It only returns stored texts with their

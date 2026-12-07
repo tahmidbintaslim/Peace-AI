@@ -19,7 +19,11 @@ an issue is confirmed, the fix lands on `main`.
 
 ## Scope
 
-The app makes no network calls and stores bookmarks only on the device
-through `shared_preferences`. Reports about the built-in Quran or hadith
+In scope: the Flutter app, the landing site and widget (`site/`), and the
+Vercel functions `api/search.mjs` and `api/mcp.mjs`. The app sends search
+questions to `/api/search`, which forwards them to peace-api; nothing else
+leaves the device, and bookmarks stay on it in `shared_preferences`.
+peace-api itself lives in the Shikhbo-AI repository; report issues in it
+the same way. Reports about Quran or hadith
 text (wrong wording or references) are content bugs, not security issues;
 please open a regular issue for those.

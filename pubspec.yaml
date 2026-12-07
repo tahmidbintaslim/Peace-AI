@@ -1,5 +1,7 @@
 name: peace_ai
-description: An open-source AI application with Al Quran and Hadith knowledge to provide proper responses to user queries.
+description: Free, open-source Quran and hadith search by meaning in Bangla and English. Search results, not rulings.
+homepage: https://peace-ai-omega.vercel.app
+repository: https://github.com/tahmidbintaslim/Peace-AI
 publish_to: 'none'
 version: 1.0.0+1
 
