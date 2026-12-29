@@ -1,9 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../services/language_service.dart';
+import '../services/meaning_search.dart' show maxQueryLength;
 
 class ChatInput extends StatefulWidget {
   final Function(String) onSendMessage;
 
-  const ChatInput({super.key, required this.onSendMessage});
+  /// Off while a search is running.
+  final bool enabled;
+
+  const ChatInput({
+    super.key,
+    required this.onSendMessage,
+    this.enabled = true,
+  });
 
   @override
   State<ChatInput> createState() => _ChatInputState();
@@ -26,7 +36,7 @@ class _ChatInputState extends State<ChatInput> {
   }
 
   void _handleSend() {
-    if (_controller.text.trim().isNotEmpty) {
+    if (widget.enabled && _controller.text.trim().isNotEmpty) {
       widget.onSendMessage(_controller.text);
       _controller.clear();
     }
@@ -54,9 +64,15 @@ class _ChatInputState extends State<ChatInput> {
             Expanded(
               child: TextField(
                 controller: _controller,
-                decoration: const InputDecoration(
-                  hintText: 'Ask about a topic, or in your own words',
+                decoration: InputDecoration(
+                  hintText: context.tr(
+                    'কী জানতে চান লিখুন',
+                    'Ask in your own words',
+                  ),
                 ),
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(maxQueryLength),
+                ],
                 minLines: 1,
                 maxLines: 5,
                 textCapitalization: TextCapitalization.sentences,
@@ -66,9 +82,9 @@ class _ChatInputState extends State<ChatInput> {
             ),
             const SizedBox(width: 8),
             IconButton.filled(
-              onPressed: _hasText ? _handleSend : null,
+              onPressed: _hasText && widget.enabled ? _handleSend : null,
               icon: const Icon(Icons.arrow_upward_rounded),
-              tooltip: 'Send',
+              tooltip: context.tr('খুঁজুন', 'Send'),
               style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
             ),
           ],

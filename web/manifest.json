@@ -1,12 +1,12 @@
 {
-    "name": "peace_ai",
+    "name": "Peace AI",
     "short_name": "Peace AI",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F4F7F6",
     "theme_color": "#0E7C6B",
-    "description": "Islamic Knowledge Assistant powered by Quran and Hadith",
-    "orientation": "portrait-primary",
+    "description": "Quran verses and hadith, each with its source",
+    "lang": "bn",
     "prefer_related_applications": false,
     "icons": [
         {

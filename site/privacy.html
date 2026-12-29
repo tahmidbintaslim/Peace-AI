@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>গোপনীয়তা · Peace AI</title>
+  <meta name="description" content="Peace AI কোন তথ্য পাঠায়, কোনটি রাখে আর কোনটি আপনার যন্ত্রেই থাকে।">
+  <link rel="canonical" href="https://peace-ai-omega.vercel.app/privacy">
+  <meta name="theme-color" content="#0E7C6B">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="wrap bar-in">
+  <a class="brand" href="/" aria-label="Peace AI">
+    <span class="logo" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 6.5v13.5M12 6.5C10.3 5.2 7.5 4.6 3.5 4.8v13.5c4-.2 6.8.4 8.5 1.7 1.7-1.3 4.5-1.9 8.5-1.7V4.8c-4-.2-6.8.4-8.5 1.7Z"/></svg></span>
+    <span class="brand-name" lang="en">Peace AI</span>
+  </a>
+  <a class="btn btn-soft" href="/app/">অ্যাপ খুলুন</a>
+</header>
+<main class="wrap page">
+  <h1>গোপনীয়তা</h1>
+  <p>অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, ট্র্যাকিং নেই। শেষ হালনাগাদ: ২৯ ডিসেম্বর ২০২৬। <a class="link" href="#en" lang="en">Read in English</a></p>
+  <h2>আপনি যা লেখেন</h2>
+  <p>খোঁজার জন্য প্রশ্নটি আমাদের সার্ভারে যায় (Supabase), আর অর্থ মেলাতে Cloudflare Workers AI-তে চালানো একটি মডেলে যায়। এআই সহকারী বা এপিআই দিয়ে খুঁজলে প্রশ্নটি Vercel হয়েও যায়। আমরা প্রশ্নটি কোনো ডেটাবেজে রাখি না। প্রশ্নে নাম, ফোন নম্বর বা ব্যক্তিগত তথ্য লিখবেন না।</p>
+  <p>হোমপেজে খুঁজলে প্রশ্নটি পাতার ঠিকানায়ও যোগ হয়, যাতে লিংকটি শেয়ার করা যায়। তাই সেটি আপনার ব্রাউজারের ইতিহাসে থাকে।</p>
+  <h2>আপনার আইপি ঠিকানা</h2>
+  <p>কেউ যেন অতিরিক্ত খুঁজে সবার সীমা শেষ না করে, সে জন্য আইপি ঠিকানার একটি সাংকেতিক রূপ (হ্যাশ) ও প্রতি মিনিটে খোঁজার সংখ্যা রাখা হয়। Vercel, Supabase ও Cloudflare নিজেদের সেবা চালাতে সাধারণ সার্ভার লগ রাখতে পারে।</p>
+  <h2>আপনার যন্ত্রে যা থাকে</h2>
+  <p>সংরক্ষিত লেখা, ভাষা ও থিমের পছন্দ আপনার ব্রাউজার বা ফোনেই থাকে, আমাদের কাছে আসে না। ব্রাউজারের ডেটা মুছলে এগুলোও মুছে যায়।</p>
+  <h2>অন্য সাইটের লিংক</h2>
+  <p>Quran.com বা অন্য কোনো সাইটের লিংকে গেলে সেখানে তাদের নিজস্ব নিয়ম চলে।</p>
+  <h2>প্রশ্ন থাকলে</h2>
+  <p>গিটহাবে <a class="link" href="https://github.com/tahmidbintaslim/Peace-AI/issues">একটি ইস্যু খুলুন</a>।</p>
+  <hr>
+  <section id="en" lang="en">
+    <h1>Privacy</h1>
+    <p>No account, no ads, no tracking. Last updated 29 December 2026.</p>
+    <h2>What you type</h2>
+    <p>To search, your question is sent to our server (Supabase) and to a model running on Cloudflare Workers AI that compares its meaning. A search made through an AI assistant or the API also passes through Vercel. We do not store the question in a database. Please do not put names, phone numbers or other personal details in it.</p>
+    <p>A search on the home page also adds the question to the page address so that the link can be shared, which means it stays in your browser history.</p>
+    <h2>Your IP address</h2>
+    <p>So that no one uses up the search limit for everybody, we keep a coded form (a hash) of the IP address with the number of searches per minute. Vercel, Supabase and Cloudflare may keep ordinary server logs to run their services.</p>
+    <h2>What stays on your device</h2>
+    <p>Saved texts and your language and theme choices stay in your browser or phone and never reach us. Clearing the browser’s data clears them too.</p>
+    <h2>Links to other sites</h2>
+    <p>When you follow a link to Quran.com or any other site, their own rules apply there.</p>
+    <h2>Questions</h2>
+    <p><a class="link" href="https://github.com/tahmidbintaslim/Peace-AI/issues">Open an issue on GitHub</a>.</p>
+  </section>
+</main>
+</body>
+</html>

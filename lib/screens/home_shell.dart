@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'bookmarks_screen.dart';
 import 'chat_screen.dart';
 import 'settings_screen.dart';
+import '../services/language_service.dart';
 
 /// The three top-level screens behind a bottom tab bar.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key});
+  /// A question passed in the link (`?q=`), asked at once.
+  final String? initialQuery;
+
+  const HomeShell({super.key, this.initialQuery});
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -23,7 +27,7 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: _index,
         children: [
-          const ChatScreen(),
+          ChatScreen(initialQuery: widget.initialQuery),
           _index == 1 ? const BookmarksScreen() : const SizedBox.shrink(),
           const SettingsScreen(),
         ],
@@ -34,18 +38,18 @@ class _HomeShellState extends State<HomeShell> {
         child: NavigationBar(
           selectedIndex: _index,
           onDestinationSelected: (index) => setState(() => _index = index),
-          destinations: const [
+          destinations: [
             NavigationDestination(
-              icon: Icon(Icons.chat_bubble_outline_rounded),
-              label: 'Ask',
+              icon: const Icon(Icons.chat_bubble_outline_rounded),
+              label: context.tr('খুঁজুন', 'Ask'),
             ),
             NavigationDestination(
-              icon: Icon(Icons.bookmark_border_rounded),
-              label: 'Saved',
+              icon: const Icon(Icons.bookmark_border_rounded),
+              label: context.tr('সংরক্ষিত', 'Saved'),
             ),
             NavigationDestination(
-              icon: Icon(Icons.settings_outlined),
-              label: 'Settings',
+              icon: const Icon(Icons.settings_outlined),
+              label: context.tr('সেটিংস', 'Settings'),
             ),
           ],
         ),

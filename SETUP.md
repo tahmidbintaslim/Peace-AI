@@ -28,8 +28,7 @@ node test/api_check.mjs
 These are the checks CI runs (`.github/workflows/flutter-ci.yml`), plus the
 API self-check.
 
-Run locally, the web build has no `/api/search` beside it and falls back to
-the offline set; Android and iOS builds call the live API.
+The app calls the live peace-api on every platform, also when run locally.
 
 Landing page: `python3 -m http.server --directory site 8080`. Its "Open the
 app" link (`/app/`) only works on a deployment.

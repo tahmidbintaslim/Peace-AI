@@ -10,9 +10,11 @@ const hadith = {
 };
 const notice = "These are stored texts found by meaning, not a ruling.";
 let sent;
+let regionDown = false;
 let reply = { status: 200, body: { matches: [hadith], notice } };
 globalThis.fetch = async (url, init) => {
-  sent = { url, body: JSON.parse(init.body) };
+  sent = { url, body: JSON.parse(init.body), region: init.headers["x-region"] };
+  if (regionDown && sent.region) return Response.json({ error: "down" }, { status: 503 });
   return Response.json(reply.body, { status: reply.status });
 };
 
@@ -33,6 +35,11 @@ let res = await post(search, { query: " patience ", kinds: ["hadith"], limit: 2 
 assert.equal(res.status, 200);
 assert.deepEqual(sent.body, { query: "patience", kinds: ["hadith"], limit: 2 });
 assert.equal((await res.json()).matches[0].reference, hadith.reference);
+assert.equal(sent.region, "ap-northeast-2");
+regionDown = true; // falls back to any region
+assert.equal((await post(search, { query: "a" })).status, 200);
+assert.equal(sent.region, undefined);
+regionDown = false;
 reply = { status: 429, body: { error: "daily_limit" } };
 res = await post(search, { query: "a" });
 assert.equal(res.status, 429);

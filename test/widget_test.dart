@@ -1,9 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:peace_ai/screens/chat_screen.dart';
 import 'package:peace_ai/screens/settings_screen.dart';
+import 'package:peace_ai/services/language_service.dart';
+import 'package:peace_ai/services/meaning_search.dart';
 import 'package:peace_ai/services/share_service.dart';
 import 'package:peace_ai/services/theme_service.dart';
 import 'package:peace_ai/widgets/message_bubble.dart';
@@ -131,16 +135,6 @@ void main() {
       service = IslamicKnowledgeService();
     });
 
-    test('Can search Quran by keyword', () {
-      final results = service.searchQuran('merciful');
-      expect(results, isNotEmpty);
-    });
-
-    test('Can search Hadith by keyword', () {
-      final results = service.searchHadith('mercy');
-      expect(results, isNotEmpty);
-    });
-
     test('Can get random verse', () {
       final verse = service.getRandomVerse();
       expect(verse, isNotNull);
@@ -166,8 +160,8 @@ void main() {
     test('Can get unique surah names', () {
       final names = service.getSurahNames();
       expect(names, isNotEmpty);
-      expect(names, contains('Al-Fatihah'));
-      expect(names, contains('Al-Baqarah'));
+      expect(names, contains('Al-Faatiha'));
+      expect(names, contains('Al-Baqara'));
     });
 
     test('Can get verse by surah and verse number', () {
@@ -175,7 +169,7 @@ void main() {
       expect(verse, isNotNull);
       expect(verse!.surah, 1);
       expect(verse.verse, 1);
-      expect(verse.surahName, 'Al-Fatihah');
+      expect(verse.surahName, 'Al-Faatiha');
     });
 
     test('Returns null for non-existent verse', () {
@@ -184,11 +178,25 @@ void main() {
     });
 
     test('Can get verses by surah name', () {
-      final verses = service.getVersesBySurah('Al-Fatihah');
+      final verses = service.getVersesBySurah('Al-Faatiha');
       expect(verses, isNotEmpty);
       for (var verse in verses) {
-        expect(verse.surahName, 'Al-Fatihah');
+        expect(verse.surahName, 'Al-Faatiha');
       }
+    });
+
+    test('Verses are whole and carry both translations', () {
+      final kursi = service.getVerse(2, 255)!;
+      expect(kursi.arabicText.split(' ').length, greaterThan(45));
+      for (final v in service.getAllVerses()) {
+        expect(v.bengali, isNotEmpty);
+        expect(v.surahNameBengali, isNotEmpty);
+      }
+    });
+
+    test('Answers saved with the older surah spelling still open', () {
+      expect(service.findByReference('Al-Baqarah 2:255'),
+          same(service.getVerse(2, 255)));
     });
 
     test('Has correct statistics', () {
@@ -207,6 +215,7 @@ void main() {
         expect(service.findByReference(hadith.reference), same(hadith));
       }
       expect(service.findByReference('No Such Book 1:1'), isNull);
+      expect(service.findByReference('Sahih Bukhari 1:1'), isNull);
     });
 
     test('Significant words drop stop words and match whole words', () {
@@ -272,15 +281,47 @@ void main() {
       expect(response.text, contains('not a ruling'));
     });
 
-    test('Topics keep their fixed answer without calling the search', () async {
-      var called = false;
-      final meaning = AIResponseService(meaningSearch: (_) async {
-        called = true;
+    test('Every question is searched, whatever words it contains', () async {
+      final asked = <String>[];
+      final meaning = AIResponseService(meaningSearch: (q) async {
+        asked.add(q);
         return const [];
       });
-      final response = await meaning.generateResponse('tell me about mercy');
-      expect(called, isFalse);
-      expect(response.references, isNotNull);
+      for (final q in [
+        'what does hadith say about salam',
+        'tell me about mercy',
+        'help me pray',
+      ]) {
+        await meaning.generateResponse(q);
+      }
+      expect(asked, hasLength(3));
+    });
+
+    test('A Bangla greeting gets a greeting', () async {
+      final response =
+          await service.generateResponse('আসসালামু আলাইকুম', bangla: true);
+      expect(response.text, startsWith('ওয়ালাইকুম আসসালাম'));
+    });
+
+    test('A failed search says so, offers a retry and shows offline texts',
+        () async {
+      for (final (failure, said) in [
+        (SearchFailure.unavailable, 'could not be reached'),
+        (SearchFailure.tooFast, 'in a minute'),
+        (SearchFailure.dailyLimit, 'tomorrow'),
+      ]) {
+        final failing =
+            AIResponseService(meaningSearch: (_) async => throw failure);
+        final response = await failing.generateResponse('patience');
+        expect(response.text, contains(said));
+        expect(response.retryQuery, 'patience');
+        expect(response.references, isNotEmpty);
+      }
+    });
+
+    test('Bangla words find built-in verses offline', () async {
+      final response = await service.generateResponse('ধৈর্য্য', bangla: true);
+      expect(response.references, isNotEmpty);
     });
 
     test('Falls back to word matching when search by meaning finds nothing',
@@ -288,51 +329,6 @@ void main() {
       final meaning = AIResponseService(meaningSearch: (_) async => const []);
       final response = await meaning.generateResponse('forgiveness of sins');
       expect(response.text, isNot(contains('not a ruling')));
-    });
-
-    test('Generates response for greeting', () async {
-      final response = await service.generateResponse('hello');
-      expect(response, isNotNull);
-      expect(response.text, isNotEmpty);
-      expect(response.isUser, false);
-    });
-
-    test('Generates response with references for Allah query', () async {
-      final response = await service.generateResponse('tell me about Allah');
-      expect(response, isNotNull);
-      expect(response.text, isNotEmpty);
-      expect(response.references, isNotNull);
-    });
-
-    test('Generates response for prayer query', () async {
-      final response = await service.generateResponse('what is prayer?');
-      expect(response, isNotNull);
-      expect(response.text, isNotEmpty);
-    });
-
-    test('Generates response for mercy query', () async {
-      final response = await service.generateResponse('tell me about mercy');
-      expect(response, isNotNull);
-      expect(response.text, isNotEmpty);
-      expect(response.references, isNotNull);
-    });
-
-    test('Generates response for knowledge query', () async {
-      final response = await service.generateResponse('seeking knowledge');
-      expect(response, isNotNull);
-      expect(response.text, isNotEmpty);
-    });
-
-    test('Generates response for patience query', () async {
-      final response = await service.generateResponse('patience');
-      expect(response, isNotNull);
-      expect(response.text, isNotEmpty);
-    });
-
-    test('Generates response for charity query', () async {
-      final response = await service.generateResponse('charity');
-      expect(response, isNotNull);
-      expect(response.text, isNotEmpty);
     });
 
     test('Response has timestamp', () async {
@@ -347,11 +343,11 @@ void main() {
     });
 
     test('Greeting needs a whole word, not "hi" inside "this"', () async {
-      final greeting = await service.generateResponse('Hi there');
-      expect(greeting.text, contains('Assalamu Alaikum'));
+      final greeting = await service.generateResponse('Assalamu alaikum');
+      expect(greeting.text, contains('Wa alaikum assalam'));
 
       final other = await service.generateResponse('this xyzabc123unknown');
-      expect(other.text, isNot(contains('Assalamu Alaikum')));
+      expect(other.text, isNot(contains('Wa alaikum assalam')));
     });
 
     test('Multi-word question finds a text by its words', () async {
@@ -376,7 +372,7 @@ void main() {
       final response = await service.generateResponse('xyzabc123unknown');
       expect(response, isNotNull);
       expect(response.text, isNotEmpty);
-      expect(response.text, contains('Nothing in the built-in texts'));
+      expect(response.text, contains('No close text was found'));
       expect(response.references, isNull);
     });
   });
@@ -394,6 +390,18 @@ void main() {
       await ThemeService.load();
       expect(ThemeService.mode.value, ThemeMode.dark);
     });
+  });
+
+  test('Language defaults to Bangla, and the link or the choice changes it',
+      () async {
+    SharedPreferences.setMockInitialValues({});
+    await LanguageService.load();
+    expect(LanguageService.locale.value.languageCode, 'bn');
+    await LanguageService.setLocale(const Locale('en'));
+    await LanguageService.load();
+    expect(LanguageService.locale.value.languageCode, 'en');
+    await LanguageService.load(fromUrl: 'bn');
+    expect(LanguageService.locale.value.languageCode, 'bn');
   });
 
   group('Source display Tests', () {
@@ -457,12 +465,76 @@ void main() {
         ),
       );
       expect(find.textContaining(hadith.reference), findsOneWidget);
-      expect(find.text(hadith.arabic!), findsOneWidget);
-      expect(find.text(hadith.bengali!), findsOneWidget);
+      expect(find.textContaining(hadith.arabic!), findsOneWidget);
+      expect(find.text(hadith.bengali!), findsNothing);
       expect(find.text(hadith.english!), findsOneWidget);
       expect(find.text('Grade: not stated in the source'), findsOneWidget);
       expect(find.textContaining('not a ruling'), findsOneWidget);
       expect(find.text('Save'), findsOneWidget);
+    });
+
+    testWidgets('Bangla shows the Bangla text and reference', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('bn'),
+          supportedLocales: LanguageService.supported,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: Scaffold(
+            body: SingleChildScrollView(child: MessageBubble(message: message)),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.text(verse.bengali), findsOneWidget);
+      expect(find.text(verse.translation), findsNothing);
+      expect(find.textContaining('আল-ফাতিহা ১:১'), findsOneWidget);
+    });
+
+    testWidgets('A long answer starts at the question', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.view.physicalSize = const Size(390, 600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      // The test HTTP client answers 400, so the built-in texts are searched.
+      await tester.pumpWidget(
+        const MaterialApp(home: ChatScreen(initialQuery: 'mercy of Allah')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Save'), findsOneWidget);
+      expect(tester.getTopLeft(find.text('Save')).dy, greaterThan(600));
+      final question = tester.getTopLeft(find.text('mercy of Allah')).dy;
+      expect(question, inInclusiveRange(0, 200));
+    });
+
+    testWidgets('A long hadith opens on request', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: MessageBubble(
+                message: Message(
+                  id: 'm3',
+                  text: '',
+                  isUser: false,
+                  timestamp: DateTime(2025),
+                  matches: [
+                    SearchMatch(
+                      kind: 'hadith',
+                      reference: 'Book 1',
+                      english: 'word ' * 300,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Read the full text'));
+      await tester.pump();
+      expect(find.text('Read the full text'), findsNothing);
     });
 
     test('Shared text carries the search texts and reference', () {

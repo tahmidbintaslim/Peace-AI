@@ -5,11 +5,26 @@
 // hadith collections by meaning. It only returns stored texts with their
 // references; it never writes an answer. peace-api applies the rate limits.
 export const PEACE_API = "https://nbsbfhtsnitkchclxlwx.supabase.co/functions/v1/peace-api";
+// Runs peace-api next to its database (Seoul); without this it starts near the
+// caller and every query crosses the world several times.
+const REGION = "ap-northeast-2";
 const MAX_QUERY = 500;
 const KINDS = ["quran", "hadith"];
 
 const json = (body, status = 200) =>
   Response.json(body, { status, headers: { "access-control-allow-origin": "*" } });
+
+/** Calls peace-api in its database's region, or in any region if that one fails. */
+export async function askPeaceApi(body) {
+  const call = (headers) =>
+    fetch(PEACE_API, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...headers },
+      body: JSON.stringify(body),
+    });
+  const res = await call({ "x-region": REGION }).catch(() => null);
+  return res && res.status < 500 ? res : call({});
+}
 
 /** Checks a search request body; returns the body to forward or an error string. */
 export function validate(body) {
@@ -46,11 +61,7 @@ export async function POST(request) {
   if (typeof body === "string") return json({ error: body }, 400);
 
   try {
-    const res = await fetch(PEACE_API, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    const res = await askPeaceApi(body);
     // Pass peace-api's status and body through (429 rate_limited / daily_limit included).
     return json(await res.json(), res.status);
   } catch (err) {

@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- The app in Bangla or English, chosen in Settings or with `?lang=`; `?q=`
+  opens the web app or home page with a question.
+- Search on the home page, a map of all 6,236 ayat that lights up the matches,
+  a comparison with Quran.com, Sunnah.com and Al Hadith, and `/developers`,
+  `/privacy` and 404 pages.
 - Search of the whole Quran (6,236 ayat) and 3,723 hadith from ten
   collections by meaning, in Bangla or English, through peace-api
   (bge-m3 embeddings, hybrid meaning and word search). The app shows up to
@@ -23,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   theme switch and content statistics, and topic chips.
 
 ### Changed
+- The app, site and widget call peace-api directly, in its database's region,
+  so searches are faster and each reader has their own rate limit.
 - When the free embedding quota runs out, search falls back to word search;
   Bangla questions then search the Bangla translations.
 - If the search is unreachable, the app matches words in its offline set of
@@ -31,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   for rulings.
 
 ### Removed
+- The splash screen and the fixed topic replies in the app.
 - Stale prototype documents (COMPLETION_SUMMARY, PROJECT_SUMMARY,
   QUICK_REFERENCE, FEATURES, APPLICATION_FLOW).
 

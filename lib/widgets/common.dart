@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// The app mark: a filled green tile with a book, as used in the app bar and
-/// on the splash screen.
+/// The app mark: a filled green tile with a book, as used in the app bar.
 class BrandMark extends StatelessWidget {
   final double size;
 

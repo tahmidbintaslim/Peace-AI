@@ -1,150 +1,278 @@
-// Language switch (Bangla is in the HTML; English lives here) and the hero's
-// screen pills. No dependencies, no network calls.
+// The home page: live search, verse map, app screens and comparison picker.
 (function () {
-  var en = {
-    title: 'Peace AI: Quran verses and hadith, each with its reference',
-    skip: 'Skip to content',
-    navLabel: 'Sections of the site',
-    langLabel: 'Language',
-    navHow: 'How it works',
-    navShows: 'What it shows',
-    navHonest: 'Limits',
-    navOpen: 'Open source',
-    open: 'Open the app',
-    source: 'View the source',
-    heroEyebrow: 'Quran and hadith · every text with its reference',
-    heroTitle: 'Ask a question, read verses and hadith with their references',
-    heroLead: 'Type a question or pick a topic, and Peace AI finds the verses and hadith across the whole Quran and the hadith collections that are closest in meaning, then shows the text with its reference. Free, with no ads and no account.',
-    factsTitle: 'What is inside the app',
-    factVersesLabel: 'Quran verses',
-    factVerses: '6,236',
-    factHadithLabel: 'Hadiths',
-    factHadith: 'About 3,700',
-    factHowLabel: 'Texts are picked',
-    factHow: 'By meaning',
-    factNoAi: 'Not an AI model',
-    factOffline: 'Word matching offline',
-    factNote: 'In Arabic with Bangla and English translations. Hadith grades are shown only when the source gives one. The texts have not been reviewed by a scholar.',
-    tickFree: 'Free',
-    tickAds: 'No ads',
-    tickTrack: 'No tracking',
-    tickOpen: 'Open source',
-    shotAlt: 'Screenshot of the Peace AI app: a verse and a hadith, each with its reference',
-    shotDarkAlt: 'Screenshot of the Peace AI app in the dark theme',
-    pillsLabel: 'App screens',
-    pillAsk: 'Ask',
-    pillHadith: 'Hadith',
-    pillSaved: 'Saved',
-    pillSettings: 'Settings',
-    howEyebrow: 'How it works',
-    howTitle: 'Three steps',
-    howSub: 'No account, nothing to set up.',
-    step1: 'Step 1',
-    step1Title: 'Type a question or pick a topic',
-    step1Body: 'Write your question in English, or tap one of six topics such as Prayer, Mercy or Patience.',
-    step2: 'Step 2',
-    step2Title: 'The app searches by meaning',
-    step2Body: 'An AI search model compares the meaning of your question with the stored verses and hadith and picks the closest; questions in Bangla work too. The model writes nothing itself. Offline, the app matches words instead.',
-    step3: 'Step 3',
-    step3Title: 'Read it with its reference, keep it',
-    step3Body: 'See the closest verse or hadith with its reference. Save it, or copy the text, if you like.',
-    showsEyebrow: 'What it shows',
-    showsTitle: 'The actual text, beside its reference',
-    showsSub: 'The two texts below are taken word for word from the app’s dataset, set the way the app sets them.',
-    f1Tag: 'Replies',
-    f1Title: 'Every reply carries its reference',
-    f1Body: 'A reply holds at most one verse and one hadith. A verse comes with its surah name and verse number; a hadith with its collection, number and narrator.',
-    f1a: 'Verses: Arabic text and English translation',
-    f1b: 'Hadith: English translation and narrator',
-    f1c: 'When nothing matches, the app says so plainly',
-    f2Tag: 'Saving',
-    f2Title: 'Keep it, copy it, read at night',
-    f2Body: 'Any reply that carries a reference can be saved. Saved texts stay on your device.',
-    f2a: 'A separate list of saved replies',
-    f2b: 'Copy the text with its references to the clipboard',
-    f2c: 'Light and dark themes; your choice is remembered',
-    honestEyebrow: 'Plainly',
-    honestTitle: 'What it is, and what it is not',
-    honestSub: 'Despite the “AI” in the name, today’s app is a small, simple prototype.',
-    isTitle: 'What it has',
-    is1: 'All 6,236 Quran verses and about 3,700 hadiths from ten collections, each with its reference',
-    is2: 'Offline, the app answers from a small built-in set by matching words',
-    is3: 'Free; no ads, no tracking',
-    is4: 'All the code is open, under the MIT licence',
-    notTitle: 'What it does not have',
-    not1: 'No AI-written answers or rulings; the model only picks stored texts',
-    not2: 'The texts have not been reviewed by a scholar; check them against a trusted source',
-    not3: 'It gives no rulings; for those, ask a scholar',
-    not4: 'Hadith numbers follow the stored books; most hadiths have no grade in the source',
-    not5: 'Search by meaning needs the internet; offline, only words are matched',
-    embedEyebrow: 'On your site',
-    embedTitle: 'Embed Peace AI',
-    embedSub: 'Put this one line on your website and a search box appears there. It finds texts by meaning across the whole Quran and about 3,700 hadiths, each with its reference.',
-    embedNote: 'Use data-lang="en" for English. For AI assistants, the MCP server is at https://peace-ai-omega.vercel.app/api/mcp. Details are in the README.',
-    openTitle: 'Open source, open to everyone',
-    openBody: 'Peace AI is written in Flutter and released under the MIT licence. Read the code, run it yourself, and tell us when you find a mistake.',
-    openGithub: 'View on GitHub',
-    openGuide: 'Contributing guide',
-    c1Title: 'Report a mistake in a text',
-    c1Body: 'If you see an error in a verse, a translation or a reference, open an issue on GitHub.',
-    c1Link: 'Open an issue',
-    c2Title: 'Work on the code',
-    c2Body: 'Clone the repository, run it, then send a pull request. The steps are in the README.',
-    c2Link: 'Running it',
-    c3Title: 'What is planned',
-    c3Body: 'Review by a scholar, and hadith grades from sources that give them. Neither is built yet.',
-    c3Link: 'Read the plan',
-    footTag: 'Quran verses and hadith, each with its reference.',
-    footLabel: 'Footer',
-    footApp: 'App',
-    footProject: 'Project',
-    footSource: 'Source code',
-    footReport: 'Report a problem',
-    footLicense: 'MIT licence',
-    footSibling: 'By the same maker',
-    footRamadan: 'Ramadan Planner',
-    footTexts: 'Quran translations: Saheeh International (English) and Muhiuddin Khan (Bengali), from Tanzil. Hadith: hadith-api, public domain.',
-    footFonts: 'Fonts: Anek Bangla and Amiri (SIL Open Font License).',
-    footPromise: 'Free · No ads · No tracking · © 2026 Peace AI'
+  // Called directly, not through this site's /api/search: the search limit is
+  // per visitor address, and a proxy would make every visitor share one.
+  var SEARCH = 'https://nbsbfhtsnitkchclxlwx.supabase.co/functions/v1/peace-api?forceFunctionRegion=ap-northeast-2';
+
+  // Lines the page only shows while it is used.
+  var live = {
+    bn: {
+      busy: 'খোঁজা হচ্ছে…', slow: 'একটু বেশি সময় লাগছে, এখনো খোঁজা হচ্ছে…',
+      none: 'কাছাকাছি কোনো লেখা পাওয়া যায়নি। প্রশ্নটি অন্যভাবে লিখে দেখুন।',
+      noHadith: 'আমাদের ছোট হাদিস সংগ্রহে কাছাকাছি কিছু পাওয়া যায়নি। Sunnah.com-এ আরও অনেক হাদিস আছে।',
+      fast: 'এক মিনিটে অনেকবার খোঁজা হয়েছে। একটু পরে আবার চেষ্টা করুন।',
+      daily: 'আজকের খোঁজার সীমা শেষ। কাল আবার চেষ্টা করুন, অথবা অ্যাপে শব্দ দিয়ে খুঁজুন।',
+      offline: 'ইন্টারনেট নেই। সংযোগ ফিরলে আবার চেষ্টা করুন।',
+      fail: 'এখন খোঁজা যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।',
+      retry: 'আবার চেষ্টা করুন', more: 'আরও দেখুন', full: 'পুরোটা পড়ুন', onQuran: 'Quran.com-এ খুলুন',
+      grade: 'মান: ', noGrade: 'মান উৎসে দেওয়া নেই', english: 'বাংলা অনুবাদ নেই, ইংরেজি দেখানো হলো',
+      found: function (n, kind) { return kind === 'quran' ? n + 'টি আয়াত, সবচেয়ে কাছেরটি আগে' : n + 'টি হাদিস, সবচেয়ে কাছেরটি আগে'; }
+    },
+    en: {
+      busy: 'Searching…', slow: 'This is taking longer than usual, still searching…',
+      none: 'No text is close enough. Try asking it another way.',
+      noHadith: 'Nothing close in our small hadith collection. Sunnah.com has many more.',
+      fast: 'Too many searches in one minute. Try again shortly.',
+      daily: 'Today’s search limit is used up. Try again tomorrow, or search by words in the app.',
+      offline: 'You are offline. Try again when the connection is back.',
+      fail: 'Search is not available right now. Try again shortly.',
+      retry: 'Try again', more: 'Show more', full: 'Read the full text', onQuran: 'Open on Quran.com',
+      grade: 'Grade: ', noGrade: 'Grade not given in the source', english: 'No English translation; shown in Bangla',
+      found: function (n, kind) { return n + (kind === 'quran' ? (n === 1 ? ' verse' : ' verses') : ' hadith') + ', closest first'; }
+    }
+  };
+  // The verses the live search returns for the example question on the map.
+  var EXAMPLE = {
+    bn: ['70:5', '18:68', '8:46', '16:127', '73:10', '74:7', '2:45', '70:20', '2:153', '26:204'],
+    en: ['70:5', '8:46', '16:127', '2:153', '74:7', '52:16', '11:115', '94:6', '94:5', '16:126']
   };
 
-  var bn = { title: document.title };
-  var texts = document.querySelectorAll('[data-i]');
-  var attrs = document.querySelectorAll('[data-i-attr]');
-  texts.forEach(function (el) { bn[el.dataset.i] = el.textContent; });
-  attrs.forEach(function (el) {
-    var pair = el.dataset.iAttr.split(':');
-    bn[pair[1]] = el.getAttribute(pair[0]);
-  });
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var map = window.VerseMap || { search: function () {}, light: function () {} };
+  var hero = $('top'), form = $('ask'), input = $('q'), answer = $('answer'), heading = $('answer-title');
+  var status = $('answer-status'), list = $('results'), foot = $('answer-foot');
+  var state = { query: '', kind: 'quran', cache: {}, run: 0, all: false };
 
-  function setLang(lang) {
-    var dict = lang === 'en' ? en : bn;
-    document.documentElement.lang = lang;
-    document.title = dict.title;
-    texts.forEach(function (el) { el.textContent = dict[el.dataset.i]; });
-    attrs.forEach(function (el) {
-      var pair = el.dataset.iAttr.split(':');
-      el.setAttribute(pair[0], dict[pair[1]]);
+  function lang() { return root.lang === 'en' ? 'en' : 'bn'; }
+  function t() { return live[lang()]; }
+  function digits(text) {
+    return lang() === 'en' ? String(text) : String(text).replace(/[0-9]/g, function (n) { return '০১২৩৪৫৬৭৮৯'[n]; });
+  }
+  window.verseName = function (surah, ayah) {
+    return SURAHS[surah - 1][lang() === 'en' ? 0 : 1] + ' ' + digits(surah + ':' + ayah);
+  };
+
+  /** Puts a question and its closest verses on the map: the visitor's own, or the example. */
+  function light(query, refs) {
+    $('map-q').textContent = query;
+    map.light(refs);
+    var links = $('map-refs');
+    links.textContent = '';
+    refs.slice(0, 5).forEach(function (ref) {
+      var at = ref.split(':');
+      var li = el('li');
+      li.appendChild(el('a', '', window.verseName(at[0], at[1]), { href: 'https://quran.com/' + at[0] + '/' + at[1], target: '_blank', rel: 'noopener' }));
+      links.appendChild(li);
     });
-    document.querySelectorAll('[data-lang]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-    });
-    try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
+  }
+  function example() { light(document.querySelector('#tries button').textContent, EXAMPLE[lang()]); }
+
+  // ---- Search ----
+
+  function el(tag, cls, text, more) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text; // textContent only: API text is never parsed as HTML
+    for (var k in more || {}) e.setAttribute(k, more[k]);
+    return e;
   }
 
-  document.querySelectorAll('[data-lang]').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.dataset.lang); });
-  });
-  var saved = new URLSearchParams(location.search).get('lang');
-  try { saved = saved || localStorage.getItem('lang'); } catch (e) { /* private mode */ }
-  if (saved === 'en') setLang('en');
+  function name(m) {
+    if (m.kind !== 'quran') return m.reference;
+    var at = m.id.split(':'); // q:2:263
+    return window.verseName(at[1], at[2]);
+  }
 
-  var shot = document.getElementById('hero-shot');
-  var pills = document.querySelectorAll('[data-shot]');
+  function item(m) {
+    var li = el('li', 'result');
+    var top = el('p', 'result-ref', name(m), m.kind === 'hadith' ? { lang: 'en' } : null);
+    li.appendChild(top);
+    if (m.arabic) li.appendChild(el('p', 'arabic', m.arabic, { lang: 'ar', dir: 'rtl' }));
+    var own = lang() === 'en' ? m.english : m.bengali;
+    var other = lang() === 'en' ? m.bengali : m.english;
+    var body = el('p', 'result-text', own || other, { lang: own ? lang() : lang() === 'en' ? 'bn' : 'en' });
+    li.appendChild(body);
+    if (!own && other) li.appendChild(el('p', 'small muted', t().english));
+    if ((m.arabic || '').length + (own || other || '').length > 700) {
+      li.classList.add('is-long');
+      var full = el('button', 'link', t().full, { type: 'button' });
+      full.addEventListener('click', function () { li.classList.remove('is-long'); full.remove(); });
+      li.appendChild(full);
+    }
+    if (m.kind === 'hadith') li.appendChild(el('p', 'small muted', m.grade ? t().grade + m.grade : t().noGrade));
+    else li.appendChild(el('a', 'link', t().onQuran, { href: m.url, target: '_blank', rel: 'noopener' }));
+    return li;
+  }
+
+  function say(text, retry) {
+    status.textContent = text;
+    if (retry) {
+      var again = el('button', 'link', t().retry, { type: 'button' });
+      again.addEventListener('click', search);
+      status.appendChild(document.createTextNode(' '));
+      status.appendChild(again);
+    }
+  }
+
+  /** Draws what is known about the current question: waiting, failed or found. */
+  function show() {
+    var got = state.cache[state.kind + '|' + state.query];
+    heading.textContent = state.query;
+    answer.hidden = false;
+    hero.classList.add('is-asked');
+    list.textContent = '';
+    foot.hidden = true;
+    answer.setAttribute('aria-busy', String(!got));
+    document.querySelectorAll('[data-kind]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.kind === state.kind));
+    });
+    if (!got) {
+      say(t().busy);
+      for (var i = 0; i < 2; i++) list.appendChild(el('li', 'result ghost', '', { 'aria-hidden': 'true' }));
+      return;
+    }
+    if (state.kind === 'quran') {
+      if (got.matches && got.matches.length) light(state.query, got.matches.map(function (m) { return m.id.slice(2); }));
+      else example();
+    }
+    if (got.error) return say(t()[got.error], got.error !== 'daily');
+    if (!got.matches.length) return say(state.kind === 'hadith' ? t().noHadith : t().none);
+    say(digits(t().found(got.matches.length, state.kind)));
+    var visible = state.all ? got.matches : got.matches.slice(0, 3);
+    visible.forEach(function (m) { list.appendChild(item(m)); });
+    if (visible.length < got.matches.length) {
+      var li = el('li', 'result-more');
+      var more = el('button', 'btn btn-soft', t().more, { type: 'button' });
+      more.addEventListener('click', function () {
+        state.all = true;
+        show();
+        var next = list.children[3].querySelector('a, button');
+        if (next) next.focus({ preventScroll: true });
+      });
+      li.appendChild(more);
+      list.appendChild(li);
+    }
+    $('answer-app').href = '/app/?lang=' + lang() + '&q=' + encodeURIComponent(state.query);
+    foot.hidden = false;
+  }
+
+  function search() {
+    var key = state.kind + '|' + state.query;
+    var known = state.cache[key];
+    if (known && known.error) delete state.cache[key];
+    var run = ++state.run;
+    show();
+    if (state.cache[key]) return;
+    if (state.kind === 'quran') map.search();
+    var slow = setTimeout(function () { if (run === state.run) say(t().slow); }, 5000);
+    var stop = new AbortController();
+    var limit = setTimeout(function () { stop.abort(); }, 25000);
+    fetch(SEARCH, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ query: state.query, kinds: [state.kind], limit: 10 }),
+      signal: stop.signal
+    })
+      .then(function (res) {
+        return res.json().then(function (body) {
+          if (res.ok) return { matches: body.matches };
+          return { error: body.error === 'daily_limit' ? 'daily' : res.status === 429 ? 'fast' : 'fail' };
+        });
+      })
+      .catch(function () { return { error: navigator.onLine === false ? 'offline' : 'fail' }; })
+      .then(function (got) {
+        clearTimeout(slow);
+        clearTimeout(limit);
+        state.cache[key] = got;
+        if (run === state.run) show();
+      });
+  }
+
+  function title() { if (state.query) document.title = state.query + ' · Peace AI'; }
+
+  function go(query, push) {
+    query = query.trim().slice(0, 500);
+    if (!query) return;
+    state.query = query;
+    state.kind = 'quran';
+    state.all = false;
+    input.value = query;
+    title();
+    if (push) {
+      var url = new URL(location.pathname, location.origin);
+      url.searchParams.set('q', query);
+      if (lang() === 'en') url.searchParams.set('lang', 'en');
+      history.pushState(null, '', url);
+    }
+    search();
+    if (push) {
+      heading.focus({ preventScroll: true }); // also closes a phone's keyboard
+      form.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }
+
+  function clear() {
+    state.query = '';
+    state.run++;
+    input.value = '';
+    answer.hidden = true;
+    hero.classList.remove('is-asked');
+    example();
+    document.title = home;
+  }
+
+  $('answer-close').addEventListener('click', function () {
+    clear();
+    history.pushState(null, '', lang() === 'en' ? '?lang=en' : location.pathname);
+    input.focus();
+  });
+  form.addEventListener('submit', function (e) { e.preventDefault(); go(input.value, true); });
+  document.querySelectorAll('#tries button').forEach(function (b) {
+    b.addEventListener('click', function () { go(b.textContent, true); });
+  });
+  document.querySelectorAll('[data-kind]').forEach(function (b) {
+    b.addEventListener('click', function () { state.kind = b.dataset.kind; state.all = false; search(); });
+  });
+  addEventListener('popstate', function () {
+    var q = new URLSearchParams(location.search).get('q');
+    if (q && q.trim() !== state.query) go(q, false); else if (!q && state.query) clear();
+  });
+
+  // ---- App screens, and one rival at a time on a phone ----
+
+  function pressed(buttons, on) { buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === on)); }); }
+
+  var shot = $('hero-shot'), pills = document.querySelectorAll('[data-shot]');
   pills.forEach(function (b) {
     b.addEventListener('click', function () {
-      shot.src = 'assets/' + b.dataset.shot + '.webp';
-      pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === b)); });
+      pressed(pills, b);
+      var next = new Image();
+      next.onload = function () {
+        if (b.getAttribute('aria-pressed') !== 'true') return;
+        shot.src = next.src;
+        if (shot.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          shot.animate([{ opacity: 0.2, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+        }
+      };
+      next.src = 'assets/' + b.dataset.shot + '.webp';
     });
   });
+
+  var table = document.querySelector('.compare'), picks = document.querySelectorAll('[data-pick]');
+  picks.forEach(function (b) {
+    b.addEventListener('click', function () { table.dataset.show = b.dataset.pick; pressed(picks, b); });
+  });
+
+  // ---- Start ----
+
+  var home = '';
+  document.addEventListener('langchange', function () {
+    home = document.title;
+    example();
+    if (state.query) { title(); show(); }
+  });
+  Lang.start();
+  var asked = new URLSearchParams(location.search).get('q');
+  if (asked) go(asked, false);
 })();

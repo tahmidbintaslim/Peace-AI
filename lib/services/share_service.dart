@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../models/islamic_content.dart';
 import '../models/message.dart';
 import 'islamic_knowledge_service.dart';
+import 'language_service.dart';
 
 class ShareService {
   /// Share a message text
@@ -17,25 +17,20 @@ class ShareService {
   static String formatMessage(Message message) {
     final knowledge = IslamicKnowledgeService();
     final buffer = StringBuffer();
+    final matches = [
+      for (final r in message.references ?? const <String>[])
+        knowledge.matchFor(r),
+      ...?message.matches,
+    ];
     buffer.writeln(message.text);
 
-    for (final reference in message.references ?? const <String>[]) {
-      final source = knowledge.findByReference(reference);
-      buffer.writeln();
-      if (source is QuranVerse) {
-        buffer.writeln(source.arabicText);
-        buffer.writeln(source.translation);
-      } else if (source is Hadith) {
-        buffer.writeln(source.translation);
-        buffer.writeln('Narrated by ${source.narrator}');
-      }
-      buffer.writeln('($reference)');
-    }
-
-    for (final match in message.matches ?? const <SearchMatch>[]) {
+    for (final match in matches) {
       buffer.writeln();
       for (final text in [match.arabic, match.bengali, match.english]) {
         if (text != null && text.isNotEmpty) buffer.writeln(text);
+      }
+      if (match.narrator != null) {
+        buffer.writeln('Narrated by ${match.narrator}');
       }
       if (match.isHadith) {
         buffer.writeln('Grade: ${match.grade ?? 'not stated in the source'}');
@@ -58,9 +53,9 @@ class ShareService {
 
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Copied to clipboard'),
-          duration: Duration(seconds: 2),
+        SnackBar(
+          content: Text(context.tr('কপি হয়েছে', 'Copied')),
+          duration: const Duration(seconds: 2),
         ),
       );
     }
@@ -70,24 +65,24 @@ class ShareService {
   static void showShareDialog(BuildContext context, Message message) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Share Response'),
+      builder: (dialogContext) => AlertDialog(
+        title: Text(context.tr('শেয়ার করুন', 'Share answer')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
               leading: const Icon(Icons.copy_rounded),
-              title: const Text('Copy to Clipboard'),
+              title: Text(context.tr('কপি করুন', 'Copy text')),
               onTap: () {
-                Navigator.pop(context);
+                Navigator.pop(dialogContext);
                 shareMessage(context, message);
               },
             ),
             ListTile(
               leading: const Icon(Icons.text_snippet_outlined),
-              title: const Text('View Formatted Text'),
+              title: Text(context.tr('লেখাটি দেখুন', 'View text')),
               onTap: () {
-                Navigator.pop(context);
+                Navigator.pop(dialogContext);
                 _showFormattedText(context, message);
               },
             ),
@@ -95,8 +90,8 @@ class ShareService {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(context.tr('বাতিল', 'Cancel')),
           ),
         ],
       ),
@@ -107,8 +102,8 @@ class ShareService {
   static void _showFormattedText(BuildContext context, Message message) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Formatted Text'),
+      builder: (dialogContext) => AlertDialog(
+        title: Text(context.tr('লেখা', 'Text')),
         content: SingleChildScrollView(
           child: SelectableText(
             formatMessage(message),
@@ -117,14 +112,14 @@ class ShareService {
         actions: [
           TextButton(
             onPressed: () {
-              Navigator.pop(context);
+              Navigator.pop(dialogContext);
               shareMessage(context, message);
             },
-            child: const Text('Copy'),
+            child: Text(context.tr('কপি', 'Copy')),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(context.tr('বন্ধ করুন', 'Close')),
           ),
         ],
       ),

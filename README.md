@@ -16,6 +16,7 @@ interpretation: **these are search results, not rulings. For a ruling, ask a
 scholar.** It is free, with no ads and no tracking.
 
 - Website: https://peace-ai-omega.vercel.app
+- One-click setup for Claude, Cursor and VS Code: https://peace-ai-omega.vercel.app/developers
 - Web app: https://peace-ai-omega.vercel.app/app/
 - Search API: `POST https://peace-ai-omega.vercel.app/api/search`
 - MCP server: `https://peace-ai-omega.vercel.app/api/mcp`
@@ -26,7 +27,7 @@ The same search powers the "Ask" page of
 
 <p align="center">
   <img src="site/assets/app-verse.webp" alt="A verse shown with its reference in the app" width="260">
-  <img src="site/assets/app-hadith.webp" alt="A hadith shown with its reference and grade" width="260">
+  <img src="site/assets/app-hadith.webp" alt="A hadith shown with its reference" width="260">
 </p>
 
 ## What is in this repository
@@ -34,7 +35,7 @@ The same search powers the "Ask" page of
 | Path | What it is |
 | --- | --- |
 | `lib/`, `android/`, `ios/`, `web/` | The Flutter app (Ask, Saved, Settings) |
-| `site/` | Static landing page, no build step |
+| `site/` | Static landing page, `/developers` and `/privacy`, no build step |
 | `site/widget.js` | Embeddable search widget |
 | `api/search.mjs` | Vercel function: validates a search and forwards it to peace-api |
 | `api/mcp.mjs` | Vercel function: MCP server with `search_quran` and `search_hadith` |
@@ -55,10 +56,9 @@ a separate repository (Shikhbo-AI, `supabase/functions/peace-api`).
   Bangla questions then search the Bangla translations.
 - Results are returned as stored. Nothing is generated.
 
-In the app, a few greetings and fixed topics (prayer, mercy, patience and
-others) have built-in replies. Everything else goes to the search; if the
-search is unreachable or rate limited, the app matches words in a small
-offline set of 46 verses and 19 hadith (`lib/services/islamic_knowledge_service.dart`).
+In the app, a greeting gets a built-in reply. Everything else goes
+to the search; if the search is unreachable or rate limited, the app matches
+words in a small offline set of 46 verses and 19 hadith (`lib/services/islamic_knowledge_service.dart`).
 
 ## Data and its limits
 
@@ -158,9 +158,8 @@ node test/api_check.mjs      # API and MCP self-check, no network
 python3 -m http.server --directory site 8080   # landing page
 ```
 
-Run locally, the web app calls `/api/search` on its own host, which does not
-exist without Vercel, so it falls back to the offline set; Android and iOS
-builds call the live API. Platform requirements, release builds and the
+The app calls the live peace-api on every platform, also when run locally.
+Platform requirements, release builds and the
 Vercel deployment are in [SETUP.md](SETUP.md).
 
 ## Direction
