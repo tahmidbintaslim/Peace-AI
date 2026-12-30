@@ -5,7 +5,8 @@
 (function () {
   var script = document.currentScript;
   if (!script) return;
-  var API = 'https://nbsbfhtsnitkchclxlwx.supabase.co/functions/v1/peace-api';
+  // Called directly: a proxy would make every visitor share one search limit.
+  var API = 'https://nbsbfhtsnitkchclxlwx.supabase.co/functions/v1/peace-api?forceFunctionRegion=ap-northeast-2';
   var en = script.getAttribute('data-lang') === 'en';
   var t = en
     ? { label: 'Search the Quran and hadith', placeholder: 'Ask in Bangla or English', go: 'Search', busy: 'Searching…', none: 'No matching texts found.', fail: 'Search is unavailable right now. Please try again later.', limited: 'Too many searches. Please try again later.', grade: 'Grade: ', noGrade: 'Grade: not stated in the source', quran: 'Quran', hadith: 'Hadith', by: 'Search by Peace AI' }
@@ -16,7 +17,7 @@
   var root = host.attachShadow({ mode: 'open' });
   root.innerHTML =
     '<style>' +
-    ':host{display:block;font:16px/1.6 system-ui,"Noto Sans Bengali",sans-serif;color:#10302B;max-width:40rem}' +
+    ':host{display:block;color-scheme:light;font:16px/1.6 system-ui,"Noto Sans Bengali",sans-serif;color:#10302B;max-width:40rem}' +
     'form{display:flex;gap:.5rem}' +
     'input{flex:1;min-width:0;font:inherit;padding:.6rem .8rem;border:1px solid #8aa596;border-radius:.6rem;background:#fff;color:inherit}' +
     'button{font:inherit;padding:.6rem 1rem;border:0;border-radius:.6rem;background:#0E7C6B;color:#fff;cursor:pointer}' +
@@ -27,7 +28,7 @@
     'li{background:#E3F1EE;border-radius:.8rem;padding:.75rem 1rem}' +
     '.ref{font-weight:600;color:#0E7C6B;margin:0}' +
     '.ar{font-size:1.4em;line-height:2;margin:.25rem 0}' +
-    'p{margin:.25rem 0}.muted{color:#3F5A54;font-size:.875em}' +
+    'a{color:#0B6E5F}p{margin:.25rem 0}.muted{color:#3F5A54;font-size:.875em}' +
     '</style>' +
     '<form role="search"><label class="sr" for="q"></label><input id="q" type="search" maxlength="500" required><button type="submit"></button></form>' +
     '<div aria-live="polite"><p class="muted status"></p><ol></ol><p class="muted notice"></p></div>' +

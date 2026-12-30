@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="bn">
+<html lang="bn" data-title="title">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peace AI: সূত্রসহ কুরআনের আয়াত ও হাদিস</title>
-  <meta name="description" content="প্রশ্ন লিখলে Peace AI পুরো কুরআন (৬,২৩৬ আয়াত) ও দশটি সংকলনের ৩,৭০০-এর বেশি হাদিস থেকে অর্থ মিলিয়ে লেখা দেখায়, প্রতিটির সূত্রসহ। বিনামূল্যে, বিজ্ঞাপন ও ট্র্যাকিং ছাড়া, ওপেন সোর্স।">
+  <meta name="description" content="প্রশ্ন লিখলে Peace AI পুরো কুরআন (৬,২৩৬ আয়াত) ও ৩,৭২৩টি হাদিস থেকে অর্থ মিলিয়ে লেখা দেখায়, প্রতিটির সূত্রসহ। বিনামূল্যে, বিজ্ঞাপন ও ট্র্যাকিং ছাড়া, ওপেন সোর্স।">
   <meta name="theme-color" content="#0E7C6B">
+  <link rel="canonical" href="https://peace-ai-omega.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Peace AI">
   <meta property="og:title" content="Peace AI: সূত্রসহ কুরআনের আয়াত ও হাদিস">
@@ -16,9 +17,9 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Peace AI: search the Quran and hadith in Bangla and English">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="assets/fonts/anek-bangla-bengali-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230E7C6B'/%3E%3Cpath d='M20 13v15M20 13c-2-1.6-5-2.2-9-2v15c4-.2 7 .4 9 2 2-1.6 5-2.2 9-2V11c-4-.2-7 .4-9 2Z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="/assets/fonts/anek-bangla-bengali-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -42,20 +43,20 @@
 <header class="bar">
   <div class="wrap bar-in">
     <a class="brand" href="#top" aria-label="Peace AI">
-      <span class="logo" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>
+      <span class="logo" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
       <span class="brand-name" lang="en">Peace AI</span>
     </a>
     <nav class="nav" aria-label="সাইটের অংশ" data-i-attr="aria-label:navLabel">
       <a href="#how" data-i="navHow">যেভাবে কাজ করে</a>
-      <a href="#shows" data-i="navShows">কী দেখায়</a>
-      <a href="#honest" data-i="navHonest">সীমা</a>
-      <a href="#open" data-i="navOpen">ওপেন সোর্স</a>
+      <a href="#compare" data-i="navCompare">তুলনা</a>
+      <a href="#honest" data-i="navLimits">সীমা</a>
+      <a href="/developers" data-i="navBuild">ডেভেলপার</a>
     </nav>
     <div class="seg" role="group" aria-label="ভাষা" data-i-attr="aria-label:langLabel">
       <button type="button" lang="bn" data-lang="bn" aria-pressed="true">বাংলা</button>
       <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
     </div>
-    <a class="btn btn-primary bar-cta" href="/app/" data-i="open">অ্যাপ খুলুন</a>
+    <a class="btn btn-primary bar-cta" href="/app/" data-app data-i="open">অ্যাপ খুলুন</a>
   </div>
 </header>
 
@@ -64,44 +65,53 @@
     <div class="hero-text">
       <p class="eyebrow" data-i="heroEyebrow">কুরআন ও হাদিস · প্রতিটি লেখার সূত্রসহ</p>
       <h1 id="hero-title" data-i="heroTitle">প্রশ্ন করুন, সূত্রসহ আয়াত ও হাদিস পড়ুন</h1>
-      <p class="lead" data-i="heroLead">প্রশ্ন লিখলে বা বিষয় বাছলে Peace AI পুরো কুরআন ও হাদিস সংকলন থেকে অর্থ মিলিয়ে সবচেয়ে কাছের লেখা দেখায়, প্রতিটির সূত্রসহ। বিনামূল্যে, বিজ্ঞাপন ছাড়া, অ্যাকাউন্ট ছাড়াই।</p>
-      <div class="actions">
-        <a class="btn btn-primary btn-lg" href="/app/" data-i="open">অ্যাপ খুলুন</a>
-        <a class="btn btn-soft btn-lg" href="https://github.com/tahmidbintaslim/Peace-AI" data-i="source">সোর্স কোড দেখুন</a>
+      <p class="lead" data-i="heroLead">নিজের কথায় লিখুন। অর্থের সবচেয়ে কাছের লেখাগুলো পাবেন।</p>
+
+      <form class="ask" id="ask" role="search" action="/app/" method="get">
+        <label class="sr" for="q" data-i="askLabel">আপনার প্রশ্ন</label>
+        <svg class="ic ask-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" name="q" type="search" maxlength="500" required autocomplete="off" enterkeyhint="search" placeholder="আল্লাহ কি তওবা কবুল করেন?" data-i-attr="placeholder:askPlaceholder">
+        <button class="btn btn-primary" type="submit" data-i="askGo">খুঁজুন</button>
+      </form>
+      <div class="tries" id="tries">
+        <button type="button" data-i="try1">বিপদে ধৈর্য ধরব কীভাবে?</button>
+        <button type="button" data-i="try2">মা-বাবার প্রতি দায়িত্ব</button>
+        <button type="button" data-i="try3">ক্ষমা চাইলে কি আল্লাহ ক্ষমা করেন?</button>
       </div>
 
-      <section class="facts" aria-labelledby="facts-title">
-        <h2 id="facts-title" class="dot-label"><span aria-hidden="true"></span><span data-i="factsTitle">অ্যাপের ভেতরে যা আছে</span></h2>
-        <div class="fact-pair">
-          <div class="card fact">
-            <svg class="ic ic-accent"><use href="#i-book"/></svg>
-            <p><span class="small muted" data-i="factVersesLabel">কুরআনের আয়াত</span><strong data-i="factVerses">৬,২৩৬টি</strong></p>
-          </div>
-          <div class="card fact">
-            <svg class="ic ic-accent"><use href="#i-chat"/></svg>
-            <p><span class="small muted" data-i="factHadithLabel">হাদিস</span><strong data-i="factHadith">প্রায় ৩,৭০০টি</strong></p>
-          </div>
+      <section class="answer card" id="answer" aria-labelledby="answer-title" hidden>
+        <div class="answer-head">
+          <h2 id="answer-title" tabindex="-1"></h2>
+          <button type="button" class="close" id="answer-close" aria-label="খোঁজা মুছুন" data-i-attr="aria-label:answerClose"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg></button>
         </div>
-        <div class="card fact fact-wide">
-          <span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
-          <p><span class="small muted" data-i="factHowLabel">লেখা বাছাই হয়</span><strong data-i="factHow">অর্থ মিলিয়ে</strong></p>
-          <p class="fact-end"><strong data-i="factNoAi">এআই মডেল নয়</strong><span class="small accent" data-i="factOffline">অফলাইনে শব্দ মিলিয়ে</span></p>
+        <div class="seg" role="group" aria-label="কোথায় খুঁজবেন" data-i-attr="aria-label:kindLabel">
+          <button type="button" data-kind="quran" aria-pressed="true" data-i="quran">কুরআন</button>
+          <button type="button" data-kind="hadith" aria-pressed="false" data-i="hadith">হাদিস</button>
         </div>
-        <p class="small muted" data-i="factNote">আরবি, বাংলা ও ইংরেজি অনুবাদে। হাদিসের মান দেখানো হয় শুধু উৎসে থাকলে। লেখাগুলো কোনো আলেম যাচাই করেননি।</p>
+        <p class="small muted" id="answer-status" role="status"></p>
+        <ol class="results" id="results"></ol>
+        <div class="answer-foot" id="answer-foot" hidden>
+          <p class="small muted" data-i="answerNote">অর্থের মিলে পাওয়া লেখা, ফতোয়া নয়। মাসআলার জন্য আলেমের কাছে যান।</p>
+          <a class="btn btn-soft" id="answer-app" href="/app/" data-i="answerApp">অ্যাপে খুলুন</a>
+        </div>
       </section>
 
+      <div class="fact-pair">
+        <div class="card fact"><svg class="ic ic-accent" aria-hidden="true"><use href="#i-book"/></svg><p><span class="small muted" data-i="factVersesLabel">কুরআনের আয়াত</span><strong data-i="factVerses">৬,২৩৬টি</strong></p></div>
+        <div class="card fact"><svg class="ic ic-accent" aria-hidden="true"><use href="#i-chat"/></svg><p><span class="small muted" data-i="factHadithLabel">হাদিস</span><strong data-i="factHadith">৩,৭২৩টি</strong></p></div>
+      </div>
       <ul class="ticks-row">
-        <li><svg class="ic ic-sm ic-accent"><use href="#i-check"/></svg><span data-i="tickFree">বিনামূল্যে</span></li>
-        <li><svg class="ic ic-sm ic-accent"><use href="#i-check"/></svg><span data-i="tickAds">বিজ্ঞাপন নেই</span></li>
-        <li><svg class="ic ic-sm ic-accent"><use href="#i-check"/></svg><span data-i="tickTrack">ট্র্যাকিং নেই</span></li>
-        <li><svg class="ic ic-sm ic-accent"><use href="#i-check"/></svg><span data-i="tickOpen">ওপেন সোর্স</span></li>
+        <li><svg class="ic ic-sm ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="tickFree">বিনামূল্যে</span></li>
+        <li><svg class="ic ic-sm ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="tickAds">বিজ্ঞাপন নেই</span></li>
+        <li><svg class="ic ic-sm ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="tickTrack">ট্র্যাকিং নেই</span></li>
+        <li><svg class="ic ic-sm ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="tickOpen">ওপেন সোর্স</span></li>
       </ul>
     </div>
 
     <div class="showcase">
       <div class="arch">
         <div class="phone">
-          <img id="hero-shot" src="assets/app-verse.webp" width="780" height="1671" alt="Peace AI অ্যাপের স্ক্রিনশট: একটি আয়াত ও একটি হাদিস, সূত্রসহ" data-i-attr="alt:shotAlt">
+          <img id="hero-shot" src="assets/app-verse.webp" width="780" height="1688" alt="Peace AI অ্যাপের স্ক্রিনশট: একটি প্রশ্ন ও সবচেয়ে কাছের আয়াত, সূত্রসহ" data-i-attr="alt:shotAlt">
         </div>
       </div>
       <div class="pills" role="group" aria-label="অ্যাপের স্ক্রিন" data-i-attr="aria-label:pillsLabel">
@@ -110,6 +120,7 @@
         <button type="button" data-shot="app-saved" aria-pressed="false" data-i="pillSaved">সংরক্ষিত</button>
         <button type="button" data-shot="app-settings" aria-pressed="false" data-i="pillSettings">সেটিংস</button>
       </div>
+      <a class="btn btn-primary btn-lg phone-cta" href="/app/" data-app data-i="open">অ্যাপ খুলুন</a>
     </div>
   </section>
 
@@ -117,74 +128,151 @@
     <div class="head">
       <p class="eyebrow strong" data-i="howEyebrow">যেভাবে কাজ করে</p>
       <h2 id="how-title" data-i="howTitle">তিন ধাপে</h2>
-      <p class="muted" data-i="howSub">অ্যাকাউন্ট লাগে না, কিছু সেট করতে হয় না।</p>
     </div>
-    <ol class="grid-3">
-      <li class="card step">
-        <span class="tile tile-lg" aria-hidden="true"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <ol class="grid-3 steps">
+      <li class="card step rise">
+        <span class="tile tile-lg" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
         <p class="small accent strong" data-i="step1">ধাপ ১</p>
-        <h3 data-i="step1Title">প্রশ্ন লিখুন বা বিষয় বাছুন</h3>
-        <p class="muted" data-i="step1Body">ইংরেজিতে প্রশ্ন লিখুন, অথবা Prayer, Mercy, Patience-এর মতো ছয়টি বিষয়ের একটিতে চাপ দিন।</p>
+        <h3 data-i="step1Title">প্রশ্ন লিখুন</h3>
+        <p class="muted" data-i="step1Body">বাংলায় বা ইংরেজিতে। ঠিক শব্দটি জানা না থাকলেও চলে।</p>
       </li>
-      <li class="card step">
-        <span class="tile tile-lg" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
+      <li class="card step rise">
+        <span class="tile tile-lg" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
         <p class="small accent strong" data-i="step2">ধাপ ২</p>
-        <h3 data-i="step2Title">অ্যাপ অর্থ মিলিয়ে খোঁজে</h3>
-        <p class="muted" data-i="step2Body">একটি এআই সার্চ মডেল আপনার প্রশ্নের অর্থ ভেতরে রাখা আয়াত ও হাদিসের সঙ্গে মিলিয়ে সবচেয়ে কাছেরগুলো বাছে; বাংলায় প্রশ্ন করলেও চলে। মডেল নিজে কিছু লেখে না। ইন্টারনেট না থাকলে অ্যাপ শব্দ মিলিয়ে খোঁজে।</p>
+        <h3 data-i="step2Title">অর্থ মিলিয়ে খোঁজা হয়</h3>
+        <p class="muted" data-i="step2Body">একটি এআই মডেল শুধু লেখা খুঁজে দেয়। নিজে কিছু লেখে না।</p>
       </li>
-      <li class="card step">
-        <span class="tile tile-lg" aria-hidden="true"><svg class="ic"><use href="#i-bookmark"/></svg></span>
+      <li class="card step rise">
+        <span class="tile tile-lg" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg></span>
         <p class="small accent strong" data-i="step3">ধাপ ৩</p>
-        <h3 data-i="step3Title">সূত্রসহ পড়ুন, রেখে দিন</h3>
-        <p class="muted" data-i="step3Body">সবচেয়ে কাছের আয়াত বা হাদিসটি তার সূত্রসহ দেখুন। চাইলে সংরক্ষণ করুন বা লেখাটি কপি করুন।</p>
+        <h3 data-i="step3Title">পড়ুন, মিলিয়ে নিন, রেখে দিন</h3>
+        <p class="muted" data-i="step3Body">আয়াত Quran.com-এ খোলে। যেকোনো লেখা সংরক্ষণ বা শেয়ার করুন।</p>
       </li>
     </ol>
+
+    <div class="map-panel rise">
+      <div class="map-text">
+        <h3 data-i="mapTitle">প্রতিটি বিন্দু একটি আয়াত</h3>
+        <p data-i="mapBody">মোট ৬,২৩৬টি, মাঝখানে সূরা ফাতিহা, কিনারায় সূরা নাস। সোনালিগুলো এই প্রশ্নের সবচেয়ে কাছের:</p>
+        <p class="map-q" id="map-q"></p>
+        <ul class="map-refs" id="map-refs"></ul>
+      </div>
+      <div class="map-box">
+        <canvas id="map" aria-hidden="true"></canvas>
+        <a id="map-tip" class="map-tip" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" hidden></a>
+        <p class="small map-hint" aria-hidden="true" data-i="mapHint">কোন আয়াত, দেখতে বিন্দুতে চাপ দিন</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="compare" aria-labelledby="compare-title">
+    <div class="head">
+      <p class="eyebrow strong" data-i="compareEyebrow">তুলনা</p>
+      <h2 id="compare-title" data-i="compareTitle">কোনটি, কখন</h2>
+      <p class="muted" data-i="compareSub">Peace AI সব কাজে সেরা নয়।</p>
+    </div>
+    <div class="picks" role="group" aria-label="কার সঙ্গে তুলনা" data-i-attr="aria-label:pickLabel">
+      <button type="button" data-pick="1" aria-pressed="true" lang="en"><img class="brand-icon" src="/assets/brands/quran-com.webp" width="28" height="28" alt="" loading="lazy">Quran.com</button>
+      <button type="button" data-pick="2" aria-pressed="false" lang="en"><img class="brand-icon" src="/assets/brands/sunnah-com.webp" width="28" height="28" alt="" loading="lazy">Sunnah.com</button>
+      <button type="button" data-pick="3" aria-pressed="false" lang="en"><img class="brand-icon" src="/assets/brands/al-hadith.webp" width="28" height="28" alt="" loading="lazy">Al Hadith</button>
+    </div>
+    <div class="card compare-card rise">
+    <table class="compare" data-show="1">
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col" class="us" lang="en"><span><span class="logo" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>Peace AI</span></th>
+          <th scope="col"><a href="https://quran.com" target="_blank" rel="noopener" lang="en"><img class="brand-icon" src="/assets/brands/quran-com.webp" width="48" height="48" alt="" loading="lazy">Quran.com</a></th>
+          <th scope="col"><a href="https://sunnah.com" target="_blank" rel="noopener" lang="en"><img class="brand-icon" src="/assets/brands/sunnah-com.webp" width="48" height="48" alt="" loading="lazy">Sunnah.com</a></th>
+          <th scope="col"><a href="https://play.google.com/store/apps/details?id=com.ihadis.ihadis" target="_blank" rel="noopener" lang="en"><img class="brand-icon" src="/assets/brands/al-hadith.webp" width="48" height="48" alt="" loading="lazy">Al Hadith</a></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" data-i="cQuran">কুরআন</th>
+          <td class="us"><span class="mark"><svg class="ic mark-yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr" data-i="yes">আছে</span></span></td>
+          <td><span class="mark"><svg class="ic mark-yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr" data-i="yes">আছে</span></span></td>
+          <td><span class="mark"><svg class="ic mark-no" aria-hidden="true"><use href="#i-cross"/></svg><span class="sr" data-i="no">নেই</span></span></td>
+          <td><span class="mark"><svg class="ic mark-no" aria-hidden="true"><use href="#i-cross"/></svg><span class="sr" data-i="no">নেই</span></span></td>
+        </tr>
+        <tr>
+          <th scope="row" data-i="cHadith">হাদিস</th>
+          <td class="us"><span class="mark"><svg class="ic mark-yes" aria-hidden="true"><use href="#i-check"/></svg><span data-i="cHadith0">৩,৭২৩টি</span></span></td>
+          <td><span class="mark"><svg class="ic mark-no" aria-hidden="true"><use href="#i-cross"/></svg><span class="sr" data-i="no">নেই</span></span></td>
+          <td><span class="mark"><svg class="ic mark-yes" aria-hidden="true"><use href="#i-check"/></svg><span data-i="cHadith2">শুধু বুখারিতেই ৭,৫৬৩টি</span></span></td>
+          <td><span class="mark"><svg class="ic mark-yes" aria-hidden="true"><use href="#i-check"/></svg><span data-i="cHadith3">৫০,০০০-এর বেশি</span></span></td>
+        </tr>
+        <tr>
+          <th scope="row" data-i="cHow">অর্থ মিলিয়ে খোঁজা</th>
+          <td class="us"><span class="mark"><svg class="ic mark-yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr" data-i="yes">আছে</span></span></td>
+          <td><span class="mark"><svg class="ic mark-no" aria-hidden="true"><use href="#i-cross"/></svg><span data-i="cHow1">বিষয় বা শব্দ দিয়ে</span></span></td>
+          <td><span class="mark"><svg class="ic mark-no" aria-hidden="true"><use href="#i-cross"/></svg><span data-i="cHow2">শব্দ দিয়ে</span></span></td>
+          <td><span class="mark"><svg class="ic mark-no" aria-hidden="true"><use href="#i-cross"/></svg><span data-i="cHow3">শব্দ বা নম্বর দিয়ে</span></span></td>
+        </tr>
+        <tr>
+          <th scope="row" data-i="cGrade">হাদিসের মান</th>
+          <td class="us"><span class="mark"><svg class="ic mark-no" aria-hidden="true"><use href="#i-cross"/></svg><span class="sr" data-i="no">নেই</span></span></td>
+          <td><span class="mark"><span class="mark-na" aria-hidden="true">–</span><span class="sr" data-i="na">প্রযোজ্য নয়</span></span></td>
+          <td><span class="mark"><svg class="ic mark-yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr" data-i="yes">আছে</span></span></td>
+          <td><span class="mark"><svg class="ic mark-yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr" data-i="yes">আছে</span></span></td>
+        </tr>
+        <tr>
+          <th scope="row" data-i="cTafsir">তাফসির ও তিলাওয়াত</th>
+          <td class="us"><span class="mark"><svg class="ic mark-no" aria-hidden="true"><use href="#i-cross"/></svg><span class="sr" data-i="no">নেই</span></span></td>
+          <td><span class="mark"><svg class="ic mark-yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr" data-i="yes">আছে</span></span></td>
+          <td><span class="mark"><span class="mark-na" aria-hidden="true">–</span><span class="sr" data-i="na">প্রযোজ্য নয়</span></span></td>
+          <td><span class="mark"><span class="mark-na" aria-hidden="true">–</span><span class="sr" data-i="na">প্রযোজ্য নয়</span></span></td>
+        </tr>
+        <tr class="when">
+          <th scope="row" data-i="cWhen">সবচেয়ে ভালো যখন</th>
+          <td class="us" data-i="cWhen0">প্রশ্ন আছে, কিন্তু আয়াতটি জানা নেই</td>
+          <td data-i="cWhen1">পুরো সূরা পড়বেন বা শুনবেন</td>
+          <td data-i="cWhen2">একটি হাদিস ও তার মান যাচাই করবেন</td>
+          <td data-i="cWhen3">হাদিসের বই অফলাইনে পড়বেন</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small muted compare-note" data-i="compareNote">তাদের নিজেদের ওয়েবসাইট ও অ্যাপের পাতা থেকে, ২৮-২৯ ডিসেম্বর ২০২৬। নাম ও আইকন যার যার মালিকের।</p>
   </section>
 
   <section class="wrap section" id="shows" aria-labelledby="shows-title">
     <div class="head">
       <p class="eyebrow strong" data-i="showsEyebrow">কী দেখায়</p>
       <h2 id="shows-title" data-i="showsTitle">আসল লেখা, পাশে তার সূত্র</h2>
-      <p class="muted" data-i="showsSub">নিচের দুটি লেখা অ্যাপের ডেটাসেট থেকে হুবহু নেওয়া, অ্যাপে যেভাবে দেখায় সেভাবেই।</p>
     </div>
-
     <ul class="rows">
       <li class="row">
         <div class="row-text">
-          <p class="tag"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span><span data-i="f1Tag">উত্তর</span></p>
-          <h3 data-i="f1Title">প্রতিটি উত্তরে সূত্র থাকে</h3>
-          <p class="muted" data-i="f1Body">একটি উত্তরে সর্বোচ্চ একটি আয়াত ও একটি হাদিস থাকে। আয়াতের সঙ্গে সূরার নাম ও আয়াত নম্বর, হাদিসের সঙ্গে গ্রন্থের নাম, নম্বর ও বর্ণনাকারী।</p>
+          <p class="tag"><span class="tile" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span data-i="f1Tag">সূত্র</span></p>
+          <h3 data-i="f1Title">সূত্র ছাড়া কিছু নেই</h3>
           <ul class="ticks">
-            <li><svg class="ic ic-accent"><use href="#i-check"/></svg><span data-i="f1a">আয়াত: আরবি লেখা ও ইংরেজি অনুবাদ</span></li>
-            <li><svg class="ic ic-accent"><use href="#i-check"/></svg><span data-i="f1b">হাদিস: ইংরেজি অনুবাদ ও বর্ণনাকারী</span></li>
-            <li><svg class="ic ic-accent"><use href="#i-check"/></svg><span data-i="f1c">মিল না পেলে অ্যাপ তা সরাসরি বলে</span></li>
+            <li><svg class="ic ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="f1a">আয়াত: সূরা ও আয়াত নম্বর, সঙ্গে Quran.com-এর লিংক</span></li>
+            <li><svg class="ic ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="f1b">হাদিস: বইয়ের নাম ও নম্বর</span></li>
+            <li><svg class="ic ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="f1c">কাছাকাছি কিছু না পেলে সরাসরি বলে</span></li>
           </ul>
         </div>
-        <div class="samples">
-          <article class="card sample">
+        <article class="card sample rise">
             <div class="source">
-              <p class="source-ref" lang="en">Quran · Al-Baqarah 2:153</p>
-              <p class="arabic" lang="ar" dir="rtl">يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ</p>
-              <p class="reading" lang="en">O you who have believed, seek help through patience and prayer.</p>
+              <a class="source-ref" href="https://quran.com/70/5" target="_blank" rel="noopener" data-i="v1Ref">আল-মাআরিজ ৭০:৫</a>
+              <p class="arabic" lang="ar" dir="rtl">فَٱصْبِرْ صَبْرًا جَمِيلًا</p>
+              <p class="reading" data-i="v1">অতএব, আপনি উত্তম সবর করুন।</p>
             </div>
             <div class="source">
-              <p class="source-ref" lang="en">Hadith · Sahih Muslim 2999</p>
-              <p class="reading" lang="en">How wonderful is the affair of the believer, for all his affairs are good. If something good happens to him, he is grateful, and if something bad happens, he is patient.</p>
-              <p class="caption muted" lang="en">Narrated by Suhaib</p>
+              <a class="source-ref" href="https://quran.com/2/153" target="_blank" rel="noopener" data-i="v2Ref">আল-বাকারা ২:১৫৩</a>
+              <p class="arabic" lang="ar" dir="rtl">يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ</p>
+              <p class="reading" data-i="v2">হে মুমিন গন! তোমরা ধৈর্য্য ও নামাযের মাধ্যমে সাহায্য প্রার্থনা কর। নিশ্চিতই আল্লাহ ধৈর্য্যশীলদের সাথে রয়েছেন।</p>
             </div>
-          </article>
-        </div>
+        </article>
       </li>
-
       <li class="row row-flip">
         <div class="row-text">
-          <p class="tag"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-bookmark"/></svg></span><span data-i="f2Tag">সংরক্ষণ</span></p>
-          <h3 data-i="f2Title">রেখে দিন, কপি করুন, রাতে পড়ুন</h3>
-          <p class="muted" data-i="f2Body">সূত্রসহ যেকোনো উত্তর সংরক্ষণ করা যায়। সংরক্ষিত লেখা আপনার যন্ত্রেই থাকে।</p>
+          <p class="tag"><span class="tile" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg></span><span data-i="f2Tag">সংরক্ষণ</span></p>
+          <h3 data-i="f2Title">রেখে দিন, শেয়ার করুন, রাতে পড়ুন</h3>
           <ul class="ticks">
-            <li><svg class="ic ic-accent"><use href="#i-check"/></svg><span data-i="f2a">সংরক্ষিত উত্তরের আলাদা তালিকা</span></li>
-            <li><svg class="ic ic-accent"><use href="#i-check"/></svg><span data-i="f2b">সূত্রসহ লেখা ক্লিপবোর্ডে কপি</span></li>
-            <li><svg class="ic ic-accent"><use href="#i-check"/></svg><span data-i="f2c">হালকা ও গাঢ় থিম; পছন্দটি মনে থাকে</span></li>
+            <li><svg class="ic ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="f2a">সংরক্ষিত লেখা আপনার যন্ত্রেই থাকে</span></li>
+            <li><svg class="ic ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="f2b">সূত্রসহ কপি বা শেয়ার</span></li>
+            <li><svg class="ic ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="f2c">হালকা ও গাঢ় থিম</span></li>
           </ul>
         </div>
         <div class="panel">
@@ -192,8 +280,8 @@
             <path d="M20 480V200C20 104 110 42 200 20C290 42 380 104 380 200V480" stroke="currentColor" stroke-width="1.5"/>
             <path d="M44 480V206C44 122 122 66 200 46C278 66 356 122 356 206V480" stroke="currentColor" stroke-opacity=".5"/>
           </svg>
-          <div class="phone phone-sm">
-            <img src="assets/app-verse-dark.webp" width="780" height="1671" loading="lazy" decoding="async" alt="গাঢ় থিমে Peace AI অ্যাপের স্ক্রিনশট" data-i-attr="alt:shotDarkAlt">
+          <div class="phone phone-sm rise">
+            <img src="assets/app-verse-dark.webp" width="780" height="1688" loading="lazy" decoding="async" alt="গাঢ় থিমে Peace AI অ্যাপের স্ক্রিনশট" data-i-attr="alt:shotDarkAlt">
           </div>
         </div>
       </li>
@@ -203,77 +291,62 @@
   <section class="band" id="honest" aria-labelledby="honest-title">
     <div class="wrap section">
       <div class="head">
-        <p class="eyebrow strong" data-i="honestEyebrow">খোলাখুলি</p>
-        <h2 id="honest-title" data-i="honestTitle">এটি কী, আর কী নয়</h2>
-        <p class="muted" data-i="honestSub">নামে “AI” থাকলেও এখনকার অ্যাপটি একটি ছোট, সরল নমুনা।</p>
-      </div>
+      <p class="eyebrow strong" data-i="honestEyebrow">খোলাখুলি</p>
+      <h2 id="honest-title" data-i="honestTitle">এটি কী, আর কী নয়</h2>
+    </div>
       <div class="grid-2">
-        <div class="card card-page">
+        <div class="card card-page rise">
           <h3 data-i="isTitle">যা আছে</h3>
           <ul class="ticks">
-            <li><svg class="ic ic-accent"><use href="#i-check"/></svg><span data-i="is1">কুরআনের সব ৬,২৩৬টি আয়াত ও দশটি সংকলনের প্রায় ৩,৭০০টি হাদিস, প্রতিটির সূত্রসহ</span></li>
-            <li><svg class="ic ic-accent"><use href="#i-check"/></svg><span data-i="is2">ইন্টারনেট না থাকলে অ্যাপের ভেতরের ছোট সংগ্রহ থেকে শব্দ মিলিয়ে উত্তর দেয়</span></li>
-            <li><svg class="ic ic-accent"><use href="#i-check"/></svg><span data-i="is3">বিনামূল্যে; বিজ্ঞাপন নেই, ট্র্যাকিং নেই</span></li>
-            <li><svg class="ic ic-accent"><use href="#i-check"/></svg><span data-i="is4">পুরো কোড উন্মুক্ত, এমআইটি লাইসেন্সে</span></li>
+            <li><svg class="ic ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="is1">পুরো কুরআন ও ৩,৭২৩টি হাদিস</span></li>
+            <li><svg class="ic ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="is2">বাংলা ও ইংরেজি</span></li>
+            <li><svg class="ic ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="is3">অ্যাকাউন্ট, বিজ্ঞাপন বা ট্র্যাকিং নেই</span></li>
+            <li><svg class="ic ic-accent" aria-hidden="true"><use href="#i-check"/></svg><span data-i="is4">উন্মুক্ত কোড, এমআইটি লাইসেন্স</span></li>
           </ul>
         </div>
-        <div class="card card-page">
+        <div class="card card-page rise">
           <h3 data-i="notTitle">যা নেই</h3>
           <ul class="ticks ticks-no">
-            <li><svg class="ic"><use href="#i-cross"/></svg><span data-i="not1">এআই নিজে কোনো উত্তর বা ফতোয়া লেখে না; শুধু ভেতরে রাখা লেখা বাছে</span></li>
-            <li><svg class="ic"><use href="#i-cross"/></svg><span data-i="not2">লেখাগুলো কোনো আলেম যাচাই করেননি; নির্ভরযোগ্য উৎসের সঙ্গে মিলিয়ে নিন</span></li>
-            <li><svg class="ic"><use href="#i-cross"/></svg><span data-i="not3">ফতোয়া বা মাসআলা দেয় না; এর জন্য আলেমের কাছে যান</span></li>
-            <li><svg class="ic"><use href="#i-cross"/></svg><span data-i="not4">হাদিস নম্বর সংরক্ষিত বই অনুযায়ী; বেশির ভাগ হাদিসের মান উৎসে দেওয়া নেই</span></li>
-            <li><svg class="ic"><use href="#i-cross"/></svg><span data-i="not5">অর্থ মিলিয়ে খুঁজতে ইন্টারনেট লাগে; অফলাইনে শুধু শব্দ মেলানো হয়</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg><span data-i="not1">ফতোয়া দেয় না। আলেমের কাছে যান</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg><span data-i="not2">কোনো আলেম লেখাগুলো যাচাই করেননি। উৎসের সঙ্গে মিলিয়ে নিন</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg><span data-i="not3">হাদিসের সংগ্রহ ছোট, মান দেওয়া নেই</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg><span data-i="not4">অফলাইনে ছোট একটি সংগ্রহে শুধু শব্দ মেলায়</span></li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="wrap section" id="embed" aria-labelledby="embed-title">
-    <div class="head">
-      <p class="eyebrow strong" data-i="embedEyebrow">নিজের সাইটে</p>
-      <h2 id="embed-title" data-i="embedTitle">Peace AI এমবেড করুন</h2>
-      <p class="muted" data-i="embedSub">এই একটি লাইন আপনার ওয়েবসাইটে বসালে সেখানে একটি খোঁজার বাক্স আসবে। পুরো কুরআন ও প্রায় ৩,৭০০ হাদিস থেকে অর্থ মিলিয়ে লেখা দেখাবে, প্রতিটির সূত্রসহ।</p>
-    </div>
-    <div class="card card-page">
-      <pre class="snippet"><code>&lt;script src="https://peace-ai-omega.vercel.app/widget.js" data-lang="bn"&gt;&lt;/script&gt;</code></pre>
-      <p class="small muted" data-i="embedNote">ইংরেজির জন্য data-lang="en" দিন। এআই সহকারীর জন্য MCP সার্ভার: https://peace-ai-omega.vercel.app/api/mcp। বিস্তারিত README-তে।</p>
     </div>
   </section>
 
   <section class="wrap section" id="open" aria-labelledby="open-title">
-    <div class="banner">
+    <div class="banner rise">
       <svg class="arch-lines banner-lines" viewBox="0 0 400 480" fill="none" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
         <path d="M20 480V200C20 104 110 42 200 20C290 42 380 104 380 200V480" stroke="currentColor" stroke-width="1.5"/>
         <path d="M44 480V206C44 122 122 66 200 46C278 66 356 122 356 206V480" stroke="currentColor" stroke-opacity=".5"/>
       </svg>
       <div class="banner-text">
-        <span class="banner-tile" aria-hidden="true"><svg class="ic"><use href="#i-code"/></svg></span>
+        <span class="banner-tile" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span>
         <h2 id="open-title" data-i="openTitle">ওপেন সোর্স, সবার জন্য খোলা</h2>
-        <p data-i="openBody">Peace AI ফ্লাটারে লেখা, এমআইটি লাইসেন্সে উন্মুক্ত। কোড পড়ুন, নিজে চালিয়ে দেখুন, ভুল পেলে জানান।</p>
+        <p data-i="openBody">কোড পড়ুন, নিজে চালিয়ে দেখুন, ভুল পেলে জানান।</p>
       </div>
       <div class="banner-actions">
         <a class="btn btn-white btn-lg" href="https://github.com/tahmidbintaslim/Peace-AI" data-i="openGithub">গিটহাবে দেখুন</a>
-        <a class="btn btn-ghost btn-lg" href="https://github.com/tahmidbintaslim/Peace-AI/blob/main/CONTRIBUTING.md"><span data-i="openGuide">অবদানের নিয়ম</span><svg class="ic ic-sm"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/tahmidbintaslim/Peace-AI/blob/main/CONTRIBUTING.md"><span data-i="openGuide">অবদানের নিয়ম</span><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-
     <ul class="grid-3 contribute">
-      <li class="card">
-        <h3><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><span data-i="c1Title">লেখার ভুল জানান</span></h3>
-        <p class="muted" data-i="c1Body">কোনো আয়াত, অনুবাদ বা সূত্রে ভুল দেখলে গিটহাবে একটি ইস্যু খুলুন।</p>
+      <li class="card rise">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><span data-i="c1Title">ভুল জানান</span></h3>
+        <p class="muted" data-i="c1Body">কোনো আয়াত, অনুবাদ বা সূত্রে ভুল দেখলে।</p>
         <a class="link" href="https://github.com/tahmidbintaslim/Peace-AI/issues" data-i="c1Link">ইস্যু খুলুন</a>
       </li>
-      <li class="card">
-        <h3><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span data-i="c2Title">কোডে হাত লাগান</span></h3>
-        <p class="muted" data-i="c2Body">রিপোজিটরি ক্লোন করে চালান, তারপর পুল রিকোয়েস্ট পাঠান। ধাপগুলো README-তে আছে।</p>
-        <a class="link" href="https://github.com/tahmidbintaslim/Peace-AI#running-it" data-i="c2Link">চালানোর নিয়ম</a>
+      <li class="card rise">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span data-i="c2Title">নিজের সাইটে বসান</span></h3>
+        <p class="muted" data-i="c2Body">এক লাইনে খোঁজার বাক্স, এক ক্লিকে এআই সহকারীতে।</p>
+        <a class="link" href="/developers" data-i="c2Link">ডেভেলপার পাতা</a>
       </li>
-      <li class="card">
-        <h3><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span data-i="c3Title">সামনের পরিকল্পনা</span></h3>
-        <p class="muted" data-i="c3Body">আলেমের যাচাই, আর যেসব উৎসে হাদিসের মান দেওয়া আছে সেগুলো থেকে মান যোগ করা। এগুলো এখনো তৈরি হয়নি।</p>
+      <li class="card rise">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span data-i="c3Title">সামনে যা আসবে</span></h3>
+        <p class="muted" data-i="c3Body">আলেমের যাচাই ও হাদিসের মান। এখনো তৈরি হয়নি।</p>
         <a class="link" href="https://github.com/tahmidbintaslim/Peace-AI#direction" data-i="c3Link">পরিকল্পনা পড়ুন</a>
       </li>
     </ul>
@@ -284,7 +357,7 @@
   <div class="wrap foot-in">
     <div class="foot-brand">
       <a class="brand" href="#top" aria-label="Peace AI">
-        <span class="logo" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>
+        <span class="logo" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
         <span class="brand-name" lang="en">Peace AI</span>
       </a>
       <p class="small muted" data-i="footTag">সূত্রসহ কুরআনের আয়াত ও হাদিস।</p>
@@ -292,29 +365,33 @@
     <nav class="foot-nav" aria-label="ফুটার" data-i-attr="aria-label:footLabel">
       <div>
         <p class="small muted" data-i="footApp">অ্যাপ</p>
-        <a href="/app/" data-i="open">অ্যাপ খুলুন</a>
-        <a href="#how" data-i="navHow">যেভাবে কাজ করে</a>
-        <a href="#honest" data-i="navHonest">সীমা</a>
+        <a href="/app/" data-app data-i="open">অ্যাপ খুলুন</a>
+        <a href="#compare" data-i="navCompare">তুলনা</a>
+        <a href="#honest" data-i="navLimits">সীমা</a>
+        <a href="/privacy" data-i="privacy">গোপনীয়তা</a>
       </div>
       <div>
         <p class="small muted" data-i="footProject">প্রকল্প</p>
+        <a href="/developers" data-i="navBuild">ডেভেলপার</a>
         <a href="https://github.com/tahmidbintaslim/Peace-AI" data-i="footSource">সোর্স কোড</a>
         <a href="https://github.com/tahmidbintaslim/Peace-AI/issues" data-i="footReport">সমস্যা জানান</a>
         <a href="https://github.com/tahmidbintaslim/Peace-AI/blob/main/LICENSE" data-i="footLicense">এমআইটি লাইসেন্স</a>
       </div>
       <div>
         <p class="small muted" data-i="footSibling">একই নির্মাতার</p>
-        <a href="https://ramadanplanner.tahmid.space/" data-i="footRamadan">রমজান প্ল্যানার</a>
+        <a href="https://ramadan.tahmid.space/" data-i="footRamadan">রমজান প্ল্যানার</a>
       </div>
     </nav>
   </div>
   <div class="wrap foot-end">
     <p class="small muted"><span data-i="footTexts">কুরআনের অনুবাদ: সহীহ ইন্টারন্যাশনাল (ইংরেজি) ও মুহিউদ্দীন খান (বাংলা), তানযিল থেকে। হাদিস: hadith-api, পাবলিক ডোমেইন।</span> <a href="https://tanzil.net/trans/" lang="en">tanzil.net</a> · <a href="https://github.com/fawazahmed0/hadith-api" lang="en">hadith-api</a></p>
     <p class="small muted" data-i="footFonts">ফন্ট: Anek Bangla ও Amiri (SIL ওপেন ফন্ট লাইসেন্স)।</p>
-    <p class="small muted" data-i="footPromise">বিনামূল্যে · বিজ্ঞাপন নেই · ট্র্যাকিং নেই · © ২০২৬ Peace AI</p>
   </div>
 </footer>
 
+<script src="surahs.js"></script>
+<script src="lang.js"></script>
+<script src="map.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

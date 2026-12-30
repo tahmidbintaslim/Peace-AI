@@ -1,7 +1,7 @@
 // POST /api/mcp: a stateless MCP server (Streamable HTTP, JSON responses).
 // Tools search_quran and search_hadith return stored texts from peace-api
 // with their references; they never write an answer or a ruling.
-import { PEACE_API } from "./search.mjs";
+import { askPeaceApi } from "./search.mjs";
 
 const VERSION = "1.0.0";
 const PROTOCOL = "2025-06-18";
@@ -51,11 +51,7 @@ async function callTool(name, args = {}) {
   if (typeof query !== "string" || !query.trim() || query.length > 500) return fail("query must be 1-500 characters");
   if (limit !== undefined && !(Number.isInteger(limit) && limit >= 1 && limit <= 10)) return fail("limit must be an integer 1-10");
   try {
-    const res = await fetch(PEACE_API, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ query: query.trim(), kinds: [kind], limit: limit ?? 5 }),
-    });
+    const res = await askPeaceApi({ query: query.trim(), kinds: [kind], limit: limit ?? 5 });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) return fail(`Search failed (${res.status}${body.error ? `: ${body.error}` : ""}). Try again later.`);
     const parts = body.matches.length ? body.matches.map(formatMatch) : ["No matching texts found."];

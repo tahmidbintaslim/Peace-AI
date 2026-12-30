@@ -20,8 +20,8 @@ an issue is confirmed, the fix lands on `main`.
 ## Scope
 
 In scope: the Flutter app, the landing site and widget (`site/`), and the
-Vercel functions `api/search.mjs` and `api/mcp.mjs`. The app sends search
-questions to `/api/search`, which forwards them to peace-api; nothing else
+Vercel functions `api/search.mjs` and `api/mcp.mjs`. The app, the site
+and the widget send search questions straight to peace-api; nothing else
 leaves the device, and bookmarks stay on it in `shared_preferences`.
 peace-api itself lives in the Shikhbo-AI repository; report issues in it
 the same way. Reports about Quran or hadith

@@ -11,6 +11,9 @@ class Message {
   /// built-in dataset that [references] point into.
   final List<SearchMatch>? matches;
 
+  /// The question to ask again when the search failed; not saved.
+  final String? retryQuery;
+
   Message({
     required this.id,
     required this.text,
@@ -18,6 +21,7 @@ class Message {
     required this.timestamp,
     this.references,
     this.matches,
+    this.retryQuery,
   });
 
   Map<String, dynamic> toJson() {
