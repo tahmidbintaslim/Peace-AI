@@ -10,7 +10,7 @@ String sourceNotice(IslamicKnowledgeService knowledge, {bool bangla = false}) {
   final hadiths = knowledge.totalHadiths;
   if (bangla) {
     return banglaDigits(
-      'প্রশ্নটি অনলাইনে পুরো কুরআন এবং দশটি সংকলনের প্রায় ৩,৭০০ হাদিসে অর্থ '
+      'প্রশ্নটি অনলাইনে পুরো কুরআন এবং দশটি সংকলনের ৩৬,১৮৯টি হাদিসে অর্থ '
       'মিলিয়ে খোঁজা হয়। ইন্টারনেট না থাকলে অ্যাপে রাখা $verses টি আয়াত ও '
       '$hadiths টি হাদিস থেকে দেখানো হয়।\n\nএকটি এআই মডেল শুধু কাছাকাছি লেখা '
       'বেছে দেয়, নিজে কিছু লেখে না। প্রতিটি লেখা সংরক্ষিত রূপেই, সূত্রসহ দেখানো '
@@ -20,7 +20,7 @@ String sourceNotice(IslamicKnowledgeService knowledge, {bool bangla = false}) {
     );
   }
   return 'Questions are searched by meaning across the whole Quran and '
-      'about 3,700 hadiths from ten collections, online. Without a '
+      '36,189 hadiths from ten collections, online. Without a '
       'connection, answers come from a small built-in set of $verses Quran '
       'verses and $hadiths hadiths.\n\nAn AI search model picks the closest '
       'texts but writes nothing; each text is shown exactly as stored, with '

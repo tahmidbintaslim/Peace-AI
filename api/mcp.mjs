@@ -25,7 +25,7 @@ const TOOLS = [
   {
     name: "search_hadith",
     description:
-      "Search 3,723 hadith from ten collections by meaning (Bangla or English questions). Returns the stored Arabic, Bangla and English text, the reference, and the grade only when the source gives one. Search results, not rulings.",
+      "Search 36,189 hadith from ten collections by meaning (Bangla or English questions). Returns the stored Arabic, Bangla and English text, the reference, and the grade only when the source gives one. Search results, not rulings.",
     inputSchema,
   },
 ];

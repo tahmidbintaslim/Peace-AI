@@ -9,7 +9,7 @@
     bn: {
       busy: 'খোঁজা হচ্ছে…', slow: 'একটু বেশি সময় লাগছে, এখনো খোঁজা হচ্ছে…',
       none: 'কাছাকাছি কোনো লেখা পাওয়া যায়নি। প্রশ্নটি অন্যভাবে লিখে দেখুন।',
-      noHadith: 'আমাদের ছোট হাদিস সংগ্রহে কাছাকাছি কিছু পাওয়া যায়নি। Sunnah.com-এ আরও অনেক হাদিস আছে।',
+      noHadith: 'আমাদের হাদিস সংগ্রহে কাছাকাছি কিছু পাওয়া যায়নি। Sunnah.com-এও খুঁজে দেখুন।',
       fast: 'এক মিনিটে অনেকবার খোঁজা হয়েছে। একটু পরে আবার চেষ্টা করুন।',
       daily: 'আজকের খোঁজার সীমা শেষ। কাল আবার চেষ্টা করুন, অথবা অ্যাপে শব্দ দিয়ে খুঁজুন।',
       offline: 'ইন্টারনেট নেই। সংযোগ ফিরলে আবার চেষ্টা করুন।',
@@ -21,7 +21,7 @@
     en: {
       busy: 'Searching…', slow: 'This is taking longer than usual, still searching…',
       none: 'No text is close enough. Try asking it another way.',
-      noHadith: 'Nothing close in our small hadith collection. Sunnah.com has many more.',
+      noHadith: 'Nothing close in our hadith collection. Try Sunnah.com too.',
       fast: 'Too many searches in one minute. Try again shortly.',
       daily: 'Today’s search limit is used up. Try again tomorrow, or search by words in the app.',
       offline: 'You are offline. Try again when the connection is back.',
@@ -33,8 +33,8 @@
   };
   // The verses the live search returns for the example question on the map.
   var EXAMPLE = {
-    bn: ['70:5', '18:68', '8:46', '16:127', '73:10', '74:7', '2:45', '70:20', '2:153', '26:204'],
-    en: ['70:5', '8:46', '16:127', '2:153', '74:7', '52:16', '11:115', '94:6', '94:5', '16:126']
+    bn: ['18:68', '31:17', '8:46', '2:45', '3:200', '46:35', '3:186', '2:225', '14:21', '16:127'],
+    en: ['18:68', '3:200', '2:280', '8:46', '2:184', '46:15', '2:153', '52:48', '2:45', '68:48']
   };
 
   var $ = function (id) { return document.getElementById(id); };

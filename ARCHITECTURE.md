@@ -8,7 +8,7 @@ API caller  ──► /api/search (api/search.mjs) ──┐
 MCP client  ──► /api/mcp    (api/mcp.mjs)    ──┼──► peace-api (Supabase Edge Function)
 App, site, widget.js, Ramadan Planner ─────────┘        │
                                                         ├─ bge-m3 embeddings (Cloudflare Workers AI)
-                                                        └─ Postgres: 6,236 ayat, 3,723 hadith
+                                                        └─ Postgres: 6,236 ayat, 36,189 hadith
 ```
 
 ## peace-api
@@ -18,9 +18,9 @@ Public URL: `https://nbsbfhtsnitkchclxlwx.supabase.co/functions/v1/peace-api`.
 
 - `POST {query, kinds?: ["quran","hadith"], limit?: 1-10}` returns
   `{matches: [{id, kind, score, reference, referenceBengali?, url, arabic, english, bengali, grade, collection?}], notice}`.
-- Hybrid search: meaning (bge-m3 vectors) plus words. When the free
-  embedding quota is used up it falls back to word search, and Bangla
-  questions search the Bangla translations.
+- Hybrid search: meaning (one bge-m3 vector per text, from its Bangla and
+  English) plus words in both languages. When the free embedding quota is
+  used up it falls back to word search.
 - Browsers and the app add `?forceFunctionRegion=ap-northeast-2` so the function
   runs next to its database; the Vercel functions run in `icn1` for the same reason.
 - Rate limits: 20 requests a minute per address and 5,000 a day site-wide
