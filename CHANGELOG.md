@@ -13,9 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Search on the home page, a map of all 6,236 ayat that lights up the matches,
   a comparison with Quran.com, Sunnah.com and Al Hadith, and `/developers`,
   `/privacy` and 404 pages.
-- Search of the whole Quran (6,236 ayat) and 3,723 hadith from ten
+- Search of the whole Quran (6,236 ayat) and 36,189 hadith from ten
   collections by meaning, in Bangla or English, through peace-api
-  (bge-m3 embeddings, hybrid meaning and word search). The app shows up to
+  (bge-m3 embeddings of both languages, hybrid meaning and word search). The app shows up to
   three stored texts with their references and hadith grades, or "not
   stated" when the source gives none.
 - `POST /api/search`, a public search API (rate limited to 20 a minute per

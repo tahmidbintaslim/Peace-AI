@@ -66,7 +66,7 @@ words in a small offline set of 46 verses and 19 hadith (`lib/services/islamic_k
   Saheeh International and the Bengali by Muhiuddin Khan, both from
   [Tanzil](https://tanzil.net/trans/) (free for non-commercial use with
   credit; every API response names them in `sources`).
-- **Hadith:** 3,723 hadith with English text (some also have Bangla) from
+- **Hadith:** 36,189 hadith, nearly all in both Bangla and English, from
   Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami' at-Tirmidhi,
   Sunan an-Nasa'i, Sunan Ibn Majah, Muwatta Malik, and the forty-hadith
   collections of an-Nawawi, Qudsi and Dehlawi.
@@ -82,7 +82,7 @@ Limits you should know:
 - Hadith numbering is per book as stored and may not match sunnah.com or
   print editions.
 - Some texts lack one translation; the missing language is not shown.
-- Meaning search drops weak matches (score under 0.45), so an unrelated
+- Meaning search drops weak matches (score under 0.5), so an unrelated
   question usually gets nothing. The word-only fallback, used when the free
   embedding quota runs out, has no such cut-off.
 - The corpus has not been reviewed by a scholar.
@@ -172,9 +172,8 @@ Rules the project keeps:
 - **Grades only when the source gives one.**
 - **Free, no ads, no tracking.**
 
-Planned next: hadith grades from sources that state them, numbering checked
-against sunnah.com, review by a scholar, and a "report an error" button on
-every answer.
+Planned next: numbering checked against sunnah.com, review by a scholar, and
+a "report an error" button on every answer.
 
 ## Contributing, security, licence
 
